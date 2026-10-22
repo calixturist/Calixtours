@@ -1700,11 +1700,18 @@ html:not(.js) .add-destination{display:none}
             <ol class="steps">
               <li><span>1</span>Add the places you want to visit.</li>
               <li><span>2</span>Choose your date, duration and services.</li>
-              <li><span>3</span>Create your trip summary.</li>
+              <li><span>3</span>Prepare your inquiry and send it by WhatsApp or email.</li>
             </ol>
             <p class="planner-note">
               The planner does not confirm bookings or take payments. Availability and pricing must be confirmed directly.
             </p>
+            <div class="booking-contact">
+              <p><strong>Booking inquiries</strong><br />
+                <a href="https://wa.me/19722777553" target="_blank" rel="noopener noreferrer">WhatsApp: +1 972-277-7553</a><br />
+                <small>WhatsApp messages only.</small><br />
+                <a href="mailto:calixtours0@gmail.com">calixtours0@gmail.com</a>
+              </p>
+            </div>
           </div>
           <div class="planner-panel">
             <noscript><p>The planner requires JavaScript. You can still explore the destinations and trip ideas.</p></noscript><form id="trip-form" hidden>
@@ -1809,28 +1816,16 @@ html:not(.js) .add-destination{display:none}
             >
               <p class="eyebrow">A STARTING POINT</p>
               <h3 id="result-title">Your trip is taking shape.</h3>
-              <p>This summary has not been sent to Calixtours yet.</p>
+              <p>This summary has not been sent yet. Choose WhatsApp or email below, then tap Send in that app. Your booking requires our confirmation.</p>
               <label for="trip-summary">Your inquiry, ready to share</label
               ><textarea id="trip-summary" rows="12" readonly></textarea>
               <div class="actions">
-                <button type="button" class="button" id="copy-trip">
-                  Copy summary</button
-                ><button
-                  type="button"
-                  class="button outline"
-                  id="share-trip"
-                  hidden
-                >
-                  Share</button
-                ><a
-                  class="button"
-                  id="whatsapp-trip"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  hidden
-                  >Ask on WhatsApp ↗</a
-                >
+                <a class="button" id="whatsapp-trip" target="_blank" rel="noopener noreferrer" hidden>Send by WhatsApp ↗</a>
+                <a class="button outline" id="email-trip" hidden>Send by email ↗</a>
+                <button type="button" class="button outline" id="copy-trip">Copy summary</button>
+                <button type="button" class="button outline" id="share-trip" hidden>Share</button>
               </div>
+              <p class="form-intro">If your email app does not open, copy the summary and send it to <a href="mailto:calixtours0@gmail.com">calixtours0@gmail.com</a>.</p>
               <button type="button" class="text-link edit-trip" id="edit-trip">
                 ← Edit my trip
               </button>
@@ -1934,10 +1929,8 @@ html:not(.js) .add-destination{display:none}
       </div>
     </footer>
   <dialog class="photo-dialog" id="photo-dialog" aria-label="Expanded photo"><button type="button" class="close-photo" aria-label="Close photo">×</button><figure><img id="expanded-photo" alt=""><figcaption id="photo-caption"></figcaption></figure></dialog>
-<script>/* Contacto real del negocio: añadir solo después de verificar el número.
-   Formato internacional, solo dígitos; ejemplo de formato: código de país + número.
-   Vacío mantiene el planificador en modo copiar/compartir, sin simular envíos. */
-window.CALIXTOURS_CONFIG = Object.freeze({ whatsappNumber: "" });
+<script>/* Contactos de reservas proporcionados por el propietario. El teléfono es solo para WhatsApp. */
+window.CALIXTOURS_CONFIG = Object.freeze({ whatsappNumber: "19722777553", bookingEmail: "calixtours0@gmail.com" });
 
 "use strict";
 document.documentElement.classList.add("js");
@@ -2016,6 +2009,7 @@ const summary = document.querySelector("#trip-summary");
 const status = document.querySelector("#copy-status");
 const shareButton = document.querySelector("#share-trip");
 const whatsappLink = document.querySelector("#whatsapp-trip");
+const emailLink = document.querySelector("#email-trip");
 function localToday() {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -2195,6 +2189,9 @@ form.addEventListener("submit", (e) => {
   if (validNumber)
     whatsappLink.href = `https://wa.me/${number}?text=${encodeURIComponent(summary.value)}`;
   else whatsappLink.removeAttribute("href");
+  const email = window.CALIXTOURS_CONFIG.bookingEmail;
+  emailLink.href = `mailto:${email}?subject=${encodeURIComponent("Trip inquiry | Calixtours")}&body=${encodeURIComponent(summary.value)}`;
+  emailLink.hidden = false;
   shareButton.hidden = typeof navigator.share !== "function";
   form.hidden = true;
   result.hidden = false;
@@ -2412,3 +2409,4 @@ photoDialog.addEventListener('click',event=>{if(event.target===photoDialog){cons
 <script src="hero-carousel.js?v=20261007"></script>
 </body>
 </html>
+
