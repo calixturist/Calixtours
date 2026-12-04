@@ -1,0 +1,113 @@
+name: Import destination photos once
+on:
+  push:
+    branches: [fix/local-destination-photos]
+    paths: ['.github/workflows/import-photos.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pillow
+        run: python -m pip install Pillow
+      - name: Download licensed images and update both pages
+        run: |
+          python - <<'PY'
+          import html, json, pathlib, re, time, urllib.parse, urllib.request, io
+          from PIL import Image, ImageOps
+          from html.parser import HTMLParser
+          
+          groups = [
+           ("espiritu", [
+            ("Conchagua, Golfo de Fonseca.jpg","Golfo de Fonseca · Vista de la zona","Gulf of Fonseca · Regional view")]),
+           ("cuco", [
+            ("El Cuco San Miguel El Salvador Playa 2011.jpg","Playa El Cuco","El Cuco Beach"),
+            ("El Cuco beach, El Salvador.JPG","Costa de El Cuco","El Cuco shoreline"),
+            ("El Cuco, El Salvador - panoramio (2).jpg","Panorama de El Cuco","El Cuco panorama")]),
+           ("coatepeque", [
+            ("Lago de coatepeque de color.jpg","Lago de Coatepeque","Lake Coatepeque"),
+            ("Coatepeque Vista.jpg","Vista del lago","Lake view"),
+            ("Lago de Coatepeque-El Salvador.JPG","Amanecer en Coatepeque","Sunrise over Coatepeque")]),
+           ("santa-ana", [
+            ("Laguna cratérica del Volcán de Santa Ana - El Salvador.jpg","Laguna del cráter","Crater lake"),
+            ("Cratère du Volcan de Santa Ana, Salvador.jpg","Cráter del volcán","Volcanic crater"),
+            ("Volcán de Santa Ana.jpg","Volcán de Santa Ana","Santa Ana Volcano")]),
+           ("tunco",[("El tunco.png","Playa El Tunco","El Tunco Beach")]),
+           ("centro",[("Centro-historico-san-salvador.png","Centro Histórico","Historic Downtown")])]
+          class Plain(HTMLParser):
+           def __init__(self): super().__init__(); self.parts=[]
+           def handle_data(self,d): self.parts.append(d)
+          def plain(s):
+           p=Plain();p.feed(s);return ' '.join(''.join(p.parts).split())
+          def get(url):
+           for attempt in range(4):
+            try:
+             req=urllib.request.Request(url,headers={"User-Agent":"CalixtoursPhotoImport/1.0 (https://calixturist.github.io/Calixtours/; calixtours0@gmail.com)"})
+             with urllib.request.urlopen(req,timeout=60) as r: return r.read()
+            except Exception:
+             if attempt==3: raise
+             time.sleep(5*(attempt+1))
+          assets=pathlib.Path("images");assets.mkdir(exist_ok=True)
+          records={}
+          for group, entries in groups:
+           records[group]=[]
+           for idx,(title,es,en) in enumerate(entries,1):
+            params={"action":"query","titles":"File:"+title,"prop":"imageinfo","iiprop":"url|extmetadata","iiurlwidth":"1280","format":"json"}
+            result=json.loads(get("https://commons.wikimedia.org/w/api.php?"+urllib.parse.urlencode(params)))
+            info=next(iter(result["query"]["pages"].values()))["imageinfo"][0]
+            meta=info["extmetadata"]
+            def m(key): return meta.get(key,{}).get("value","")
+            license=plain(m("LicenseShortName"))
+            assert re.match(r"^(CC BY(?:-SA)? [1-4]\.0|CC0|Public domain)",license,re.I), (title,license)
+            assert "NC" not in license and "ND" not in license
+            data=get(info.get("thumburl",info["url"]))
+            image=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
+            image.thumbnail((1600,1200))
+            assert min(image.size)>200,(title,image.size)
+            path=f"images/{group}-{idx}.jpg"
+            image.save(path,quality=86,optimize=True,progressive=True)
+            records[group].append(dict(title=title,es=es,en=en,path=path,width=image.width,height=image.height,author=plain(m("Artist")) or "Wikimedia Commons",license=license,license_url=m("LicenseUrl"),source=info["descriptionurl"]))
+            time.sleep(1)
+          esc=lambda x:html.escape(x,quote=True)
+          def button(r,lang):
+           label=r[lang]
+           return f'<button class="gallery-shot" type="button" aria-label="{esc(("Ampliar " if lang=="es" else "Expand ")+label)}"><img src="{r["path"]}" alt="{esc(label)}" width="{r["width"]}" height="{r["height"]}" loading="lazy" decoding="async"><span>{esc(label)}<b aria-hidden="true">⤢</b></span></button>'
+          for filename,lang in [("index.html","es"),("en.html","en")]:
+           p=pathlib.Path(filename);s=p.read_text()
+           for group,entries in groups:
+            title=entries[0][0].replace(" ","_")
+            def repl(match):
+             url=match.group(0)
+             return records[group][0]["path"] if urllib.parse.unquote(url).split("/")[-2]==title else url
+            s=re.sub(r'https://(?:upload|thumb)\.wikimedia\.org/[^"\'\s<>]+',repl,s)
+           s=s.replace('content="images/espiritu-1.jpg"','content="https://calixturist.github.io/Calixtours/images/espiritu-1.jpg"')
+           for idx,group in enumerate(["espiritu","cuco","coatepeque","santa-ana"],1):
+            pattern=rf'(<div class="gallery-track" aria-labelledby="gallery-destination-{idx}">).*?(</div>)'
+            s,n=re.subn(pattern,lambda m:m[1]+''.join(button(r,lang) for r in records[group])+m[2],s,count=1,flags=re.S)
+            assert n==1,(filename,group)
+           credits=[]
+           for rows in records.values():
+            for r in rows:
+             lic=esc(r["license"])
+             if r["license_url"]:lic=f'<a href="{esc(r["license_url"])}" target="_blank" rel="noopener noreferrer">{lic}</a>'
+             credits.append(f'<li><a href="{esc(r["source"])}" target="_blank" rel="noopener noreferrer">{esc(r["title"])}</a> — {esc(r["author"])}, {lic}.</li>')
+           summary="Créditos fotográficos" if lang=="es" else "Photo credits"
+           note="Fotografías de Wikimedia Commons, redimensionadas y convertidas a JPEG; mantienen sus licencias." if lang=="es" else "Photographs from Wikimedia Commons, resized and converted to JPEG; original licenses apply."
+           s,n=re.subn(r'<details class="photo-credits">.*?</details>',lambda m:f'<details class="photo-credits"><summary>{summary}</summary><ul>{"".join(credits)}</ul><p>{note}</p></details>',s,count=1,flags=re.S)
+           assert n==1
+           assert not re.search(r'<img\b[^>]*src="https?://',s,re.S)
+           s=s.replace('html:not(.js) .gallery-section{display:none}','html:not(.js) .gallery-section .gallery-shot{cursor:default}')
+           p.write_text(s)
+           print(filename, len(re.findall('class="gallery-shot"',s)))
+          print("Imported",sum(map(len,records.values())),"images")
+          
+          PY
+      - name: Commit assets on preparation branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add images index.html en.html
+          git commit -m 'Host destination photos locally with credits and bilingual galleries'
+          git push origin HEAD:fix/local-destination-photos
