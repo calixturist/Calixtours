@@ -163,6 +163,7 @@
       return button;
     }));
     viewer.showModal();
+    document.dispatchEvent(new CustomEvent("calixtours:gallery", {detail:selected.dataset.group}));
     show(album.indexOf(selected));
   }
   all("[data-album]").forEach(link => link.onclick = event => {
