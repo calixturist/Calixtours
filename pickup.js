@@ -7,15 +7,15 @@
   if (!input || !type || !container) return;
   const en = document.documentElement.lang.startsWith('en');
   const copy = en ? {
-    help: 'Start typing and choose a suggestion, or enter any other location. This is a short list, not a complete directory. For a city or area, we will arrange the exact address with you.',
-    placeholder: 'Search by name or city, or enter an address',
+    help: 'Choose a suggestion or type your own pickup location. If you enter a city, we’ll work out the exact meeting spot with you.',
+    placeholder: 'Enter a name, city, or address',
     list: 'Suggested pickup locations',
-    empty: 'No suggestions found. You can keep the location you typed.',
-    count: n => `${n} suggestions. Choose one or keep typing.`,
+    empty: 'No matches. You can still use the location you entered.',
+    count: n => `${n} ${n === 1 ? "suggestion" : "suggestions"}. Choose one or keep typing.`,
     selected: name => `Selected: ${name}`,
-    city: 'City or area · exact address to be arranged',
-    airport: 'Airport', hotel: 'Hotel or accommodation',
-    pending: 'exact meeting point to be arranged'
+    city: 'City or neighborhood · we’ll confirm the address',
+    airport: 'Airport', hotel: 'Hotel or vacation rental',
+    pending: 'meeting spot to be confirmed'
   } : {
     help: 'Empieza a escribir y elige una sugerencia, o indica cualquier otro lugar. Es una lista breve, no un directorio completo. Si eliges una ciudad o zona, acordaremos contigo la dirección exacta.',
     placeholder: 'Busca por nombre o ciudad, o escribe una dirección',

@@ -1,26 +1,36 @@
 // Reuse the same destination selection for cards, the gallery and the quote.
 (() => {
-  const en = document.documentElement.lang === "en";
+  const en = document.documentElement.lang.startsWith("en");
   const text = (es, english) => en ? english : es;
-  const people = form.elements.people;
-  const less = document.querySelector("#less");
-  const more = document.querySelector("#more");
+  const counts = [...form.querySelectorAll(".stepper output")];
+  const total = document.querySelector("#people");
+  const groupError = document.querySelector("#group-error");
   const extras = document.querySelector("#extras");
   const custom = document.querySelector(".custom-place");
+  const limit = 6;
 
-  function updateStepper() {
-    less.disabled = people.valueAsNumber <= 1;
-    more.disabled = people.valueAsNumber >= 6;
+  function groupSize() {
+    return counts.reduce((sum, field) => sum + Number(field.value), 0);
   }
-  function step(direction) {
-    if (direction > 0) people.stepUp();
-    else people.stepDown();
-    people.dispatchEvent(new Event("input", {bubbles: true}));
+
+  function updateGroup() {
+    const size = groupSize();
+    total.textContent = size;
+    if (size > 0) groupError.hidden = true;
+    for (const field of counts) {
+      field.previousElementSibling.disabled = Number(field.value) === 0;
+      field.nextElementSibling.disabled = size >= limit;
+    }
   }
-  less.onclick = () => step(-1);
-  more.onclick = () => step(1);
-  people.addEventListener("input", updateStepper);
-  updateStepper();
+  for (const button of form.querySelectorAll("[data-step]")) {
+    button.addEventListener("click", () => {
+      const field = button.parentElement.querySelector("output");
+      field.value = Number(field.value) + Number(button.dataset.step);
+      updateGroup();
+      editTrip();
+    });
+  }
+  updateGroup();
   form.addEventListener("input", editTrip);
   form.addEventListener("change", editTrip);
   form.addEventListener("invalid", event => {
@@ -44,16 +54,17 @@
     const pickup = pickupLocation.value.trim();
     const notes = data.get("notes").trim();
     return [
-      text("¡Hola, Calixtours! Quisiera cotizar un viaje privado.", "Hi Calixtours! I'd like a quote for a private trip."),
+      text("¡Hola, Calixtours! Quisiera cotizar un viaje privado.", "Hi Calixtours! I’d like a quote for a private tour."),
       text("Destinos", "Destinations") + ": " + [...selectedPlaces.values()].join(", "),
-      text("Viajeros", "Travelers") + ": " + people.value,
-      text("Fecha", "Date") + ": " + (date || text("Por definir", "Flexible")),
+      text("Total de viajeros", "Total travelers") + ": " + groupSize(),
+      counts.map(field => field.labels[0].textContent + ": " + field.value).join(" · "),
+      text("Fecha", "Date") + ": " + (date || text("Por definir", "Not sure yet")),
       form.elements.duration.selectedIndex > 0 && text("Duración", "Duration") + ": " + data.get("duration"),
       pickup && text("Recogida", "Pickup") + ": " + pickupType.selectedOptions[0].textContent + " · " + pickup,
       services && text("Servicios", "Services") + ": " + services,
       notes && text("Comentarios", "Notes") + ": " + notes,
       text("¿Me confirman disponibilidad, precio total, qué incluye y condiciones de cancelación?",
-           "Could you confirm availability, the total price, what’s included and the cancellation terms?")
+           "Could you check availability and send me the total price, what’s included, and your cancellation policy?")
     ].filter(Boolean).join("\n");
   }
 
@@ -66,7 +77,7 @@
     }
     dateInput.min = localToday();
     if (!pickupLocation.disabled && !pickupLocation.value.trim()) {
-      pickupLocation.setCustomValidity(text("Indica un punto de recogida.", "Enter a pickup location."));
+      pickupLocation.setCustomValidity(text("Indica un punto de recogida.", "Where should we pick you up?"));
     }
     if (!form.reportValidity()) return;
     if (customPlace.value.trim()) {
@@ -80,6 +91,11 @@
       document.querySelector(".place-option").focus();
       return;
     }
+    if (groupSize() < 1) {
+      groupError.hidden = false;
+      form.querySelector('[data-step="1"]').focus();
+      return;
+    }
     summary.value = message();
     result.hidden = false;
     preview.setAttribute("aria-expanded", "true");
@@ -90,7 +106,7 @@
     if (action === "whatsapp-trip") {
       window.open("https://wa.me/" + whatsappNumber + "?text=" + body, "_blank", "noopener,noreferrer");
     } else if (action === "email-trip") {
-      const subject = encodeURIComponent(text("Cotización de viaje", "Trip quote") + " | Calixtours");
+      const subject = encodeURIComponent(text("Cotización de viaje", "Private tour quote request") + " | Calixtours");
       location.href = "mailto:" + bookingEmail + "?subject=" + subject + "&body=" + body;
     } else {
       summary.focus({preventScroll: true});

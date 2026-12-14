@@ -32,7 +32,7 @@
     <link rel="icon" href="icon.svg" />
     <link rel="preload" href="fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="calixtours.css?v=booking1" />
+    <link rel="stylesheet" href="calixtours.css?v=group2" />
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -487,17 +487,44 @@
                   <p id="custom-place-error" class="field-error" role="alert" hidden></p>
                 </details>
               </fieldset>
+              <fieldset class="travelers" aria-describedby="count-help">
+                <legend>¿Quiénes viajan?</legend>
+                <p id="count-help">Cuenta a cada persona una sola vez.</p>
+                <div class="traveler-grid">
+                  <div class="traveler">
+                    <label for="adults">Adultos</label>
+                    <div class="stepper">
+                      <button type="button" data-step="-1" aria-label="Quitar un adulto">−</button>
+                      <output id="adults">2</output>
+                      <button type="button" data-step="1" aria-label="Agregar un adulto">+</button>
+                    </div>
+                  </div>
+                  <div class="traveler">
+                    <label for="children">Niños</label>
+                    <div class="stepper">
+                      <button type="button" data-step="-1" aria-label="Quitar un niño">−</button>
+                      <output id="children">0</output>
+                      <button type="button" data-step="1" aria-label="Agregar un niño">+</button>
+                    </div>
+                  </div>
+                  <div class="traveler">
+                    <label for="seniors">Adultos mayores</label>
+                    <div class="stepper">
+                      <button type="button" data-step="-1" aria-label="Quitar un adulto mayor">−</button>
+                      <output id="seniors">0</output>
+                      <button type="button" data-step="1" aria-label="Agregar un adulto mayor">+</button>
+                    </div>
+                  </div>
+                </div>
+                <p class="field-error" id="group-error" role="alert" hidden>Agrega al menos un viajero.</p>
+              </fieldset>
               <div class="trip-basics">
                 <label for="trip-date">Fecha <span class="optional">(opcional)</span>
                   <input type="date" name="date" id="trip-date"/>
                 </label>
-                <div>
-                  <label for="people">Viajeros</label>
-                  <div class="stepper">
-                    <button type="button" id="less" aria-label="Quitar un viajero">−</button>
-                    <input type="number" name="people" id="people" min="1" max="6" step="1" value="2" required inputmode="numeric"/>
-                    <button type="button" id="more" aria-label="Agregar un viajero">+</button>
-                  </div>
+                <div class="trip-total">
+                  <span>Total de viajeros</span>
+                  <strong aria-live="polite" aria-atomic="true"><span id="people">2</span> de 6</strong>
                 </div>
               </div>
               <details id="extras">
@@ -610,12 +637,11 @@
             </p>
           </details>
           <details>
-            <summary>¿Pueden viajar niños o personas mayores?</summary>
+            <summary>¿Pueden viajar niños o adultos mayores?</summary>
             <p>
-              Depende del recorrido, los accesos y las necesidades de cada
-              persona. Indica las edades del grupo y consulta las condiciones
-              antes de elegir. Las caminatas de montaña requieren valorar el
-              esfuerzo y el terreno.
+              Depende del recorrido. Al pedir tu cotización, indica cuántos niños y adultos mayores viajan.
+              Si prefieren caminatas cortas, más descansos o menos escaleras, cuéntanoslo en los comentarios.
+              Antes de reservar, consulta la dificultad de los senderos y cómo se llega a cada lugar.
             </p>
           </details>
           <details>
@@ -970,8 +996,8 @@ shareButton.addEventListener("click", async () => {
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 </script>
-<script src="pickup.js"></script>
-<script src="booking.js"></script>
-<script src="gallery.js?v=booking1"></script>
+<script src="pickup.js?v=group2"></script>
+<script src="booking.js?v=group2"></script>
+<script src="gallery.js?v=group2"></script>
 </body>
 </html>
