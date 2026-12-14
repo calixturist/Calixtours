@@ -19,12 +19,14 @@
 
   const header = $(".site-header");
   const language = $(".language-switch");
-  const whatsapp = $(".whatsapp");
+  const whatsapp = $("a.whatsapp");
+  const planner = $("#planifica");
   function updateHeader() {
     header.classList.toggle("scrolled", scrollY > 36);
-    whatsapp.hidden = scrollY < $(".hero").offsetHeight - 80;
+    const rect = planner.getBoundingClientRect();
+    whatsapp.hidden = scrollY < hero.offsetHeight - 80 ||
+      (rect.top < innerHeight && rect.bottom > 0);
   }
-  updateHeader();
   window.addEventListener("scroll", updateHeader, {passive: true});
   window.addEventListener("resize", updateHeader);
   document.addEventListener("click", event => {
@@ -97,6 +99,7 @@
   }).observe(hero);
   enableSwipe(hero, advance);
   moveHero(0);
+  updateHeader();
 
   const filter = $("#album");
   const grid = $(".gallery-grid");
@@ -173,8 +176,10 @@
   });
   $(".close-photo").onclick = () => viewer.close();
   viewer.querySelector("a").onclick = () => {
+    if (!selectedPlaces.size) add.click();
     viewer.close();
     editTrip();
+    planner.scrollIntoView();
   };
   $(".photo-prev").onclick = () => show(current - 1);
   $(".photo-next").onclick = () => show(current + 1);

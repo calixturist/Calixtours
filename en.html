@@ -32,7 +32,7 @@
     <link rel="icon" href="icon.svg" />
     <link rel="preload" href="fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="calixtours.css" />
+    <link rel="stylesheet" href="calixtours.css?v=booking1" />
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -65,13 +65,13 @@
           <a href="#galeria">Gallery</a>
           <a href="#nosotros">About us</a>
           <a href="#preguntas">FAQs</a>
-          <a class="mobile-plan" href="#planifica">Plan my trip <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <a class="mobile-plan" href="#planifica">Get a quote <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
         </nav>
         <details class="language-switch">
           <summary aria-label="Language, English"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg>EN<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
           <nav aria-label="Language"><a href="index.html" lang="es" hreflang="es">Español</a><a href="en.html" lang="en" hreflang="en" aria-current="page">English</a></nav>
         </details>
-        <a class="button plan" href="#planifica">Plan my trip <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a class="button plan" href="#planifica"><span><span class="plan-long">Get a </span>quote</span> <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
       </div>
     </header>
     <main id="contenido">
@@ -126,7 +126,10 @@
             </a>
             <h3>Espíritu de la Montaña</h3>
             <p>Look out over the islands of the Gulf of Fonseca from Conchagua. Ask about sunrise departures.</p>
-            <button type="button" class="text-link add-destination" data-place="Espíritu de la Montaña – Mountain Viewpoint" aria-pressed="false">+ Add to my trip</button>
+            <div class="card-actions">
+              <button type="button" class="text-link add-destination" data-place="Espíritu de la Montaña – Mountain Viewpoint" aria-pressed="false">+ Add to my trip</button>
+              <a class="quick-quote" href="#planifica" data-destination="Espíritu de la Montaña – Mountain Viewpoint">Get quote <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
           </article>
           <article class="destination" data-category="tunco" data-region="centro" data-title="El Tunco Beach, La Libertad" data-cover="tunco-2">
             <a class="destination-image" href="#galeria" data-album="tunco" aria-label="View photos of El Tunco Beach">
@@ -136,7 +139,10 @@
             </a>
             <h3>El Tunco Beach</h3>
             <p>Explore the coast of La Libertad and catch the sunset behind the distinctive rock of El Tunco.</p>
-            <button type="button" class="text-link add-destination" data-place="El Tunco · Puerto de La Libertad" aria-pressed="false">+ Add to my trip</button>
+            <div class="card-actions">
+              <button type="button" class="text-link add-destination" data-place="El Tunco · Puerto de La Libertad" aria-pressed="false">+ Add to my trip</button>
+              <a class="quick-quote" href="#planifica" data-destination="El Tunco · Puerto de La Libertad">Get quote <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
           </article>
           <article class="destination" data-category="coatepeque" data-region="occidente" data-title="Lake Coatepeque, Santa Ana" data-cover="coatepeque-1">
             <a class="destination-image" href="#galeria" data-album="coatepeque" aria-label="View photos of Lake Coatepeque">
@@ -146,7 +152,10 @@
             </a>
             <h3>Lake Coatepeque</h3>
             <p>Take in the caldera from a lookout, then head down to the shore for lunch by the lake.</p>
-            <button type="button" class="text-link add-destination" data-place="Lake Coatepeque" aria-pressed="false">+ Add to my trip</button>
+            <div class="card-actions">
+              <button type="button" class="text-link add-destination" data-place="Lake Coatepeque" aria-pressed="false">+ Add to my trip</button>
+              <a class="quick-quote" href="#planifica" data-destination="Lake Coatepeque">Get quote <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
           </article>
           <article class="destination" data-category="santa-ana" data-region="occidente" data-title="Santa Ana Volcano" data-cover="santa-ana-1">
             <a class="destination-image" href="#galeria" data-album="santa-ana" aria-label="View photos of Santa Ana Volcano">
@@ -156,7 +165,10 @@
             </a>
             <h3>Santa Ana Volcano</h3>
             <p>Hike the trails of Ilamatepec to the rim of the crater for a view of its green lagoon.</p>
-            <button type="button" class="text-link add-destination" data-place="Santa Ana Volcano" aria-pressed="false">+ Add to my trip</button>
+            <div class="card-actions">
+              <button type="button" class="text-link add-destination" data-place="Santa Ana Volcano" aria-pressed="false">+ Add to my trip</button>
+              <a class="quick-quote" href="#planifica" data-destination="Santa Ana Volcano">Get quote <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
           </article>
           <article class="destination" data-category="centro" data-region="centro" data-title="Historic Center, San Salvador" data-cover="centro-2">
             <a class="destination-image" href="#galeria" data-album="centro" aria-label="View photos of Historic Center">
@@ -166,7 +178,10 @@
             </a>
             <h3>Historic Center</h3>
             <p>Discover the squares of downtown San Salvador between the Metropolitan Cathedral and the National Palace.</p>
-            <button type="button" class="text-link add-destination" data-place="San Salvador Historic Center" aria-pressed="false">+ Add to my trip</button>
+            <div class="card-actions">
+              <button type="button" class="text-link add-destination" data-place="San Salvador Historic Center" aria-pressed="false">+ Add to my trip</button>
+              <a class="quick-quote" href="#planifica" data-destination="San Salvador Historic Center">Get quote <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
           </article>
           <article class="destination" data-category="cuco" data-region="oriente" data-title="El Cuco Beach, San Miguel" data-cover="cuco-3">
             <a class="destination-image" href="#galeria" data-album="cuco" aria-label="View photos of El Cuco Beach">
@@ -176,10 +191,13 @@
             </a>
             <h3>El Cuco Beach</h3>
             <p>Walk along the dark sand of El Cuco and sample the local seafood on the eastern Pacific coast.</p>
-            <button type="button" class="text-link add-destination" data-place="El Cuco Beach" aria-pressed="false">+ Add to my trip</button>
+            <div class="card-actions">
+              <button type="button" class="text-link add-destination" data-place="El Cuco Beach" aria-pressed="false">+ Add to my trip</button>
+              <a class="quick-quote" href="#planifica" data-destination="El Cuco Beach">Get quote <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+            </div>
           </article>
         </div>
-        <div class="selection-bar" hidden id="selection-bar"><p><strong id="selection-count">0 places</strong> in your trip plan</p><a class="text-link" href="#planifica">View and edit my list <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a></div><p class="sr-only" id="destination-status" role="status"></p></section>
+        <div class="selection-bar" hidden id="selection-bar"><p><strong id="selection-count">0 places</strong> in your trip plan</p><a class="text-link" href="#planifica">Get a quote <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a></div><p class="sr-only" id="destination-status" role="status"></p></section>
       <section
         class="routes-section section"
         id="recorridos"
@@ -415,140 +433,143 @@
       >
         <div class="wrap planner-grid">
           <div class="planner-intro">
-            <p class="eyebrow">TAKE THE FIRST STEP</p>
-            <h2 id="plan-title">
-              Your next <br />getaway <em>starts here.</em>
-            </h2>
-            <p>
-              Choose your destinations, pickup location and group size (up to six travelers). We will confirm availability and send a personalized quote in US dollars.
-            </p>
-            <ol class="steps">
-              <li><span>1</span>Add the places you want to visit.</li>
-              <li><span>2</span>Choose your date, duration and services.</li>
-              <li><span>3</span>Prepare your inquiry and send it by WhatsApp or email.</li>
-            </ol>
-            <p class="planner-note">
-              The planner does not confirm bookings or take payments. Availability and pricing must be confirmed directly.
-            </p>
-            <div class="booking-contact">
-              <p><strong>Booking inquiries</strong><br />
-                <a href="https://wa.me/19722777553" target="_blank" rel="noopener noreferrer">WhatsApp: +1 972-277-7553</a><br />
-                <small>WhatsApp messages only.</small><br />
-                <a href="mailto:calixtours0@gmail.com">calixtours0@gmail.com</a>
-              </p>
-            </div>
+            <p class="eyebrow">Private tours · 1 to 6 travelers</p>
+            <h2 id="plan-title">Get a <em>trip quote</em></h2>
+            <p>Send us your trip details to check pricing and availability.</p>
           </div>
           <div class="planner-panel">
-            <noscript><p>The planner requires JavaScript. You can still explore the destinations and trip ideas.</p></noscript><form id="trip-form" hidden>
-              <h3>Build your own itinerary</h3>
-              <p class="form-intro">
-                No payment or account required. Tell us what you have in mind.
-              </p>
+            <noscript>
+              <a class="button" href="https://wa.me/19722777553">Get a WhatsApp quote</a>
+              <a class="text-link" href="mailto:calixtours0@gmail.com">calixtours0@gmail.com</a>
+            </noscript>
+            <form id="trip-form" hidden>
               <fieldset class="place-picker" aria-describedby="places-help">
-  <legend>Places I want to visit</legend>
-  <p class="form-intro" id="places-help">Choose as many as you like. Tap a place to add or remove it.</p><div class="place-group"><h4>East</h4><div class="place-options"><button type="button" class="place-option" data-place="Espíritu de la Montaña – Mountain Viewpoint" aria-pressed="false"><span>Espíritu de la Montaña – Mountain Viewpoint</span><span class="place-mark" aria-hidden="true">+</span></button><button type="button" class="place-option" data-place="El Cuco Beach" aria-pressed="false"><span>El Cuco Beach</span><span class="place-mark" aria-hidden="true">+</span></button></div></div><div class="place-group"><h4>West</h4><div class="place-options"><button type="button" class="place-option" data-place="Lake Coatepeque" aria-pressed="false"><span>Lake Coatepeque</span><span class="place-mark" aria-hidden="true">+</span></button><button type="button" class="place-option" data-place="Santa Ana Volcano" aria-pressed="false"><span>Santa Ana Volcano</span><span class="place-mark" aria-hidden="true">+</span></button></div></div><div class="place-group"><h4>Central</h4><div class="place-options"><button type="button" class="place-option" data-place="El Tunco · Puerto de La Libertad" aria-pressed="false"><span>El Tunco · Puerto de La Libertad</span><span class="place-mark" aria-hidden="true">+</span></button><button type="button" class="place-option" data-place="San Salvador Historic Center" aria-pressed="false"><span>San Salvador Historic Center</span><span class="place-mark" aria-hidden="true">+</span></button></div></div></fieldset>
-<div class="custom-place"><label for="custom-place">Have another place in mind?</label>
-  <div class="custom-place-row"><input type="text" id="custom-place" maxlength="80" placeholder="e.g. Suchitoto" aria-describedby="custom-place-help custom-place-error"><button type="button" class="button small" id="add-custom-place">Add place</button></div>
-  <p id="custom-place-help" class="form-intro">Enter its name and add it to your list to ask about it.</p>
-  <p id="custom-place-error" class="field-error" role="alert" hidden></p>
-</div>
-<section class="selected-places" aria-labelledby="selected-title">
-  <div class="selected-head"><h4 id="selected-title">My places <span id="selected-count">0</span></h4><button type="button" class="text-link" id="clear-places" hidden>Clear list</button></div>
-  <p id="empty-places" class="form-intro">You have not added any places yet. Choose the ones you would like to visit above.</p>
-  <ul id="selected-places"></ul>
-  <p class="form-intro selection-note">This is your wish list. The route and the places that can be combined will be agreed based on the time available and travel distances.</p>
-</section>
-<p id="places-error" class="field-error" role="alert" hidden></p>
-<div class="fields">
-  <label for="trip-date">Arrival date <span class="optional">(optional)</span><input type="date" name="date" id="trip-date" /></label>
-  <label for="pickup-type">Where should we pick you up?<select name="pickupType" id="pickup-type" aria-describedby="pickup-help" required>
-    <option value="">Select an option</option>
-    <option value="airport">Airport</option>
-    <option value="hotel">Hotel or accommodation</option>
-    <option value="other">Other location</option>
-    <option value="undecided">I don’t know yet</option>
-  </select></label>
-  <div id="pickup-details" class="full" hidden>
-    <label for="pickup-location" id="pickup-location-label"></label>
-    <input type="text" id="pickup-location" name="pickupLocation" maxlength="180" aria-describedby="pickup-help" disabled />
-  </div>
-  <p id="pickup-help" class="form-intro full" style="margin:0">Choose the type of location and add its details. We will confirm the exact meeting point and time with you before the trip.</p>
-  <label>How many people?<input type="number" name="people" min="1" max="6" step="1" value="2" required inputmode="numeric" /></label>
-  <label>Duration<select name="duration"><option>To be decided</option><option>1 day</option><option>2 days</option><option>3 days</option><option>4 days or more</option></select></label>
-</div>
-              <fieldset>
-                <legend>Which services interest you?</legend>
-                <div class="checks">
-                  <label
-                    ><input
-                      type="checkbox"
-                      name="services"
-                      value="Transportation"
-                      checked
-                    />
-                    Transportation</label
-                  ><label
-                    ><input
-                      type="checkbox"
-                      name="services"
-                      value="Accommodation"
-                    />
-                    Accommodation</label
-                  ><label
-                    ><input
-                      type="checkbox"
-                      name="services"
-                      value="Hiking guide"
-                    />
-                    Hiking guide</label
-                  >
+                <legend>Where would you like to go?</legend>
+                <div class="picker-hint">
+                  <p id="places-help">Select one or more destinations.</p>
+                  <button type="button" id="clear-places" hidden>Clear (<span id="selected-count">0</span>)</button>
                 </div>
+                <div class="place-options">
+                  <button type="button" class="place-option" data-place="Espíritu de la Montaña – Mountain Viewpoint" aria-pressed="false">
+                    <img loading="lazy" src="images/thumbs/espiritu-2.webp" alt=""/>
+                    <span>Espíritu de la Montaña</span><span class="place-mark" aria-hidden="true">+</span>
+                  </button>
+                  <button type="button" class="place-option" data-place="El Tunco · Puerto de La Libertad" aria-pressed="false">
+                    <img loading="lazy" src="images/thumbs/tunco-2.webp" alt=""/>
+                    <span>El Tunco</span><span class="place-mark" aria-hidden="true">+</span>
+                  </button>
+                  <button type="button" class="place-option" data-place="Lake Coatepeque" aria-pressed="false">
+                    <img loading="lazy" src="images/thumbs/coatepeque-1.webp" alt=""/>
+                    <span>Lake Coatepeque</span><span class="place-mark" aria-hidden="true">+</span>
+                  </button>
+                  <button type="button" class="place-option" data-place="Santa Ana Volcano" aria-pressed="false">
+                    <img loading="lazy" src="images/thumbs/santa-ana-1.webp" alt=""/>
+                    <span>Santa Ana Volcano</span><span class="place-mark" aria-hidden="true">+</span>
+                  </button>
+                  <button type="button" class="place-option" data-place="San Salvador Historic Center" aria-pressed="false">
+                    <img loading="lazy" src="images/thumbs/centro-2.webp" alt=""/>
+                    <span>Historic Center</span><span class="place-mark" aria-hidden="true">+</span>
+                  </button>
+                  <button type="button" class="place-option" data-place="El Cuco Beach" aria-pressed="false">
+                    <img loading="lazy" src="images/thumbs/cuco-3.webp" alt=""/>
+                    <span>El Cuco</span><span class="place-mark" aria-hidden="true">+</span>
+                  </button>
+                </div>
+                <p id="places-error" class="field-error" role="alert" hidden></p>
+                <ul id="selected-places"></ul>
+                <details class="custom-place">
+                  <summary>+ Add another destination</summary>
+                  <div class="custom-place-row"><input type="text" id="custom-place" aria-label="Another destination" maxlength="80" placeholder="e.g. Suchitoto" aria-describedby="custom-place-error"><button type="button" class="button small" id="add-custom-place">Add place</button></div>
+                  <p id="custom-place-error" class="field-error" role="alert" hidden></p>
+                </details>
               </fieldset>
-              <label class="notes-label"
-                >Anything else we should know?
-                <span class="optional">(optional)</span
-                ><textarea
-                  name="notes"
-                  maxlength="500"
-                  rows="3"
-                  placeholder="Preferences or details to help plan your trip. Avoid including sensitive information."
-                ></textarea></label
-              ><button class="button submit" type="submit">
-                Prepare my trip <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg>
-              </button>
-              <p class="privacy-note">
-                Your answers are processed in this browser. They are only shared when you choose to share them. <a href="#privacidad">View privacy details</a>.
-              </p>
-              <noscript
-                ><p>
-                  Enable JavaScript to generate your summary. You can explore all destinations without it.
-                </p></noscript
-              >
-            </form>
-            <section
-              id="trip-result"
-              class="trip-result"
-              hidden
-              aria-labelledby="result-title"
-              tabindex="-1"
-            >
-              <p class="eyebrow">A STARTING POINT</p>
-              <h3 id="result-title">Your trip is taking shape.</h3>
-              <p>This summary has not been sent yet. Choose WhatsApp or email below, then tap Send in that app. Your booking requires our confirmation.</p>
-              <label for="trip-summary">Your inquiry, ready to share</label
-              ><textarea id="trip-summary" rows="12" readonly></textarea>
-              <div class="actions">
-                <a class="button" id="whatsapp-trip" target="_blank" rel="noopener noreferrer" hidden>Send by WhatsApp <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
-                <a class="button outline" id="email-trip" hidden>Send by email <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
-                <button type="button" class="button outline" id="copy-trip">Copy summary</button>
-                <button type="button" class="button outline" id="share-trip" hidden>Share</button>
+              <div class="trip-basics">
+                <label for="trip-date">Date <span class="optional">(optional)</span>
+                  <input type="date" name="date" id="trip-date"/>
+                </label>
+                <div>
+                  <label for="people">Travelers</label>
+                  <div class="stepper">
+                    <button type="button" id="less" aria-label="Remove one traveler">−</button>
+                    <input type="number" name="people" id="people" min="1" max="6" step="1" value="2" required inputmode="numeric"/>
+                    <button type="button" id="more" aria-label="Add one traveler">+</button>
+                  </div>
+                </div>
               </div>
-              <p class="form-intro">If your email app does not open, copy the summary and send it to <a href="mailto:calixtours0@gmail.com">calixtours0@gmail.com</a>.</p>
-              <button type="button" class="text-link edit-trip" id="edit-trip">
-                <svg class="icon arrow back" aria-hidden="true"><use href="#i-arrow"/></svg> Edit my trip
+              <details id="extras">
+                <summary>Pickup, duration and extras <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                <div class="fields">
+                  <label>Duration<select name="duration"><option>To be decided</option><option>1 day</option><option>2 days</option><option>3 days</option><option>4 days or more</option></select></label>
+                  <label for="pickup-type">Where should we pick you up?<select name="pickupType" id="pickup-type" aria-describedby="pickup-help">
+                    <option value="airport">Airport</option>
+                    <option value="hotel">Hotel or accommodation</option>
+                    <option value="other">Other location</option>
+                    <option value="undecided" selected>I don’t know yet</option>
+                  </select></label>
+                  <div id="pickup-details" class="full" hidden>
+                    <label for="pickup-location" id="pickup-location-label"></label>
+                    <input type="text" id="pickup-location" name="pickupLocation" maxlength="180" aria-describedby="pickup-help" disabled />
+                  </div>
+                  <p id="pickup-help" class="form-intro full" style="margin:0">Choose the type of location and add its details. We will confirm the exact meeting point and time with you before the trip.</p>
+                </div>
+                <fieldset>
+                  <legend>Which services interest you?</legend>
+                  <div class="checks">
+                    <label
+                      ><input
+                        type="checkbox"
+                        name="services"
+                        value="Transportation"
+                        checked
+                      />
+                      Transportation</label
+                    ><label
+                      ><input
+                        type="checkbox"
+                        name="services"
+                        value="Accommodation"
+                      />
+                      Accommodation</label
+                    ><label
+                      ><input
+                        type="checkbox"
+                        name="services"
+                        value="Hiking guide"
+                      />
+                      Hiking guide</label
+                    >
+                  </div>
+                </fieldset>
+                <label class="notes-label"
+                  >Anything else we should know?
+                  <span class="optional">(optional)</span
+                  ><textarea
+                    name="notes"
+                    maxlength="500"
+                    rows="3"
+                    placeholder="Preferences or details to help plan your trip. Avoid including sensitive information."
+                  ></textarea></label
+                >
+              </details>
+              <button class="button submit" type="submit" id="whatsapp-trip">
+                <svg class="icon wa-logo" aria-hidden="true"><use href="#i-whatsapp"/></svg>Get a WhatsApp quote <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg>
               </button>
-              <p class="status" id="copy-status" role="status"></p>
-            </section>
+              <div class="other-actions">
+                <button type="submit" id="email-trip">Get an email quote</button>
+                <button type="submit" id="preview-trip" aria-expanded="false" aria-controls="trip-result">View summary</button>
+              </div>
+              <section id="trip-result" class="trip-result" hidden aria-labelledby="result-title">
+                <label id="result-title" for="trip-summary">Your inquiry</label>
+                <textarea id="trip-summary" readonly rows="7"></textarea>
+                <div class="actions">
+                  <button type="button" class="text-link" id="copy-trip">Copy summary</button>
+                  <button type="button" class="text-link" id="share-trip" hidden>Share</button>
+                  <button type="button" class="text-link" id="edit-trip">Close</button>
+                </div>
+                <p class="status" id="copy-status" role="status"></p>
+              </section>
+              <p class="privacy-note">Review and send the message in your app. Bookings require confirmation. <a href="#privacidad">Privacy</a></p>
+            </form>
           </div>
         </div>
       </section>
@@ -609,7 +630,7 @@
         <div>
           <p class="eyebrow">EXPLORE</p>
           <a href="#destinos">Destinations</a><a href="#recorridos">Trip ideas</a
-          ><a href="#planifica">Plan your trip</a>
+          ><a href="#planifica">Get a quote</a>
         </div>
         <div>
           <p class="eyebrow">GET TO KNOW US</p>
@@ -617,9 +638,11 @@
           ><a href="#preguntas">Frequently asked questions</a
           ><a href="#privacidad">Privacy &amp; terms</a>
         </div>
-        <p class="footer-place">
-          EL SALVADOR<br /><span>13.7° N · 88.9° W</span>
-        </p>
+        <div class="footer-contact">
+          <p class="eyebrow">Contact</p>
+          <a href="https://wa.me/19722777553" target="_blank" rel="noopener noreferrer">WhatsApp<br/>+1 972-277-7553</a>
+          <a href="mailto:calixtours0@gmail.com">calixtours0@gmail.com</a>
+        </div>
       </div>
       <div class="wrap legal" id="privacidad">
         <details>
@@ -660,7 +683,7 @@
         ><a href="#inicio">Back to top <svg class="icon down up" aria-hidden="true"><use href="#i-down"/></svg></a>
       </div>
     </footer>
-  <a class="whatsapp" href="https://wa.me/19722777553" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" hidden><svg class="icon whatsapp" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+  <a class="whatsapp" href="https://wa.me/19722777553" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" hidden><svg class="icon wa-logo" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
   <dialog id="photo-dialog" aria-label="Photo viewer">
     <div class="viewer-head">
       <span class="viewer-title"></span>
@@ -676,7 +699,7 @@
     <div class="filmstrip"></div>
     <div class="actions">
       <button type="button" class="button gold add-destination"></button>
-      <a class="button glass" href="#planifica">View my trip <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+      <a class="button glass" href="#planifica">Get quote <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
   </dialog>
 <script>/* Contactos de reservas proporcionados por el propietario. El teléfono es solo para WhatsApp. */
@@ -757,8 +780,7 @@ const dateInput = document.querySelector("#trip-date");
 const summary = document.querySelector("#trip-summary");
 const status = document.querySelector("#copy-status");
 const shareButton = document.querySelector("#share-trip");
-const whatsappLink = document.querySelector("#whatsapp-trip");
-const emailLink = document.querySelector("#email-trip");
+const preview = document.querySelector("#preview-trip");
 function localToday() {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -767,7 +789,7 @@ dateInput.min = localToday();
 dateInput.addEventListener("input", () => dateInput.setCustomValidity(""));
 function editTrip() {
   result.hidden = true;
-  form.hidden = false;
+  preview.setAttribute("aria-expanded", "false");
   status.textContent = "";
 }
 
@@ -795,8 +817,10 @@ function canonicalPlace(value) {
   return knownPlaces.get(placeKey(clean)) || clean;
 }
 function updatePlaces(message = '') {
+  editTrip();
   selectedList.replaceChildren();
   for (const [key, name] of selectedPlaces) {
+    if (knownPlaces.has(key)) continue;
     const item = document.createElement('li');
     const title = document.createElement('span');
     title.textContent = name;
@@ -814,12 +838,11 @@ function updatePlaces(message = '') {
     button.setAttribute('aria-pressed', String(picked));
     button.setAttribute('aria-label', `${picked ? 'Remove' : 'Add'} ${button.dataset.place} ${picked ? 'from' : 'to'} my trip`);
     if (button.classList.contains('add-destination')) button.textContent = picked ? 'Added to my trip' : '+ Add to my trip';
-    else button.querySelector('.place-mark').textContent = picked ? '−' : '+';
+    else button.querySelector('.place-mark').textContent = picked ? '' : '+';
   }
   const count = selectedPlaces.size;
   document.querySelector('#selected-count').textContent = String(count);
   document.querySelector('#selection-count').textContent = `${count} ${count === 1 ? 'place' : 'places'}`;
-  document.querySelector('#empty-places').hidden = count > 0;
   document.querySelector('#selection-bar').hidden = count === 0;
   clearPlaces.hidden = count === 0;
   if (count) placesError.hidden = true;
@@ -896,56 +919,10 @@ for (const link of document.querySelectorAll('[data-destination]')) link.addEven
 });
 document.querySelector('#edit-trip').addEventListener('click', () => {
   editTrip();
-  document.querySelector('.place-option').focus();
+  preview.focus();
 });
 document.querySelector('.selection-bar a').addEventListener('click', editTrip);
 updatePlaces();
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  dateInput.min = localToday();
-  if (dateInput.value && dateInput.value < dateInput.min) {
-    dateInput.setCustomValidity("Choose today or a future date.");
-    dateInput.reportValidity();
-    return;
-  }
-  dateInput.setCustomValidity("");
-  if (!pickupLocation.disabled && !pickupLocation.value.trim()) {
-    pickupLocation.setCustomValidity("Enter your pickup location or choose “I don’t know yet”.");
-  }
-  if (!form.reportValidity()) return;
-  if (customPlace.value.trim() && !addCustomPlace()) return;
-  if (!selectedPlaces.size) {
-    placesError.textContent = "Add at least one place to prepare your trip.";
-    placesError.hidden = false;
-    document.querySelector('.place-option').focus();
-    return;
-  }
-  const data = new FormData(form);
-  const pickup = pickupType.selectedOptions[0].textContent + (pickupLocation.disabled ? "" : `: ${pickupLocation.value.trim()}`);
-  const rawDate = String(data.get("date") || "");
-  const formattedDate = rawDate
-    ? new Intl.DateTimeFormat("en-US", { dateStyle: "long" }).format(
-        new Date(`${rawDate}T12:00:00`),
-      )
-    : "To be decided";
-  const services = data.getAll("services").join(", ") || "To be decided";
-  const notes = String(data.get("notes") || "").trim();
-  summary.value = `Hello, Calixtours. I would like to ask about this trip:\n\nPlaces I would like to visit:\n${[...selectedPlaces.values()].map(name => `• ${name}`).join("\n")}\n\nRoute order: to be arranged based on the time available and travel distances.\nArrival date: ${formattedDate}\nPeople: ${data.get("people")}\nDuration: ${data.get("duration")}\nPickup location: ${pickup}\nServices I am interested in: ${services}${notes ? `\nNotes: ${notes}` : ""}\n\nPlease confirm availability, total price, included services and the terms for changes or cancellation.\n\nThis is an inquiry, not a confirmed booking.`;
-  status.textContent = "";
-  const number = window.CALIXTOURS_CONFIG?.whatsappNumber || "";
-  const validNumber = /^[1-9]\d{7,14}$/.test(number);
-  whatsappLink.hidden = !validNumber;
-  if (validNumber)
-    whatsappLink.href = `https://wa.me/${number}?text=${encodeURIComponent(summary.value)}`;
-  else whatsappLink.removeAttribute("href");
-  const email = window.CALIXTOURS_CONFIG.bookingEmail;
-  emailLink.href = `mailto:${email}?subject=${encodeURIComponent("Trip inquiry | Calixtours")}&body=${encodeURIComponent(summary.value)}`;
-  emailLink.hidden = false;
-  shareButton.hidden = typeof navigator.share !== "function";
-  form.hidden = true;
-  result.hidden = false;
-  result.focus();
-});
 document.querySelector("#copy-trip").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(summary.value);
@@ -975,6 +952,7 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 
 </script>
 <script src="pickup.js"></script>
-<script src="gallery.js"></script>
+<script src="booking.js"></script>
+<script src="gallery.js?v=booking1"></script>
 </body>
 </html>
