@@ -27,1548 +27,159 @@
       property="og:url"
       content="https://calixturist.github.io/Calixtours/"
     />
-    <meta property="og:image" content="https://calixturist.github.io/Calixtours/images/espiritu-1.jpg" />
+    <meta property="og:image" content="https://calixturist.github.io/Calixtours/images/coatepeque-1.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMxNDNmNDkiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNiZGViZjUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNiAzMyAxOCAxNGw5IDE0IDYtOCA5IDEzTTkgMzhoMzAiLz48Y2lyY2xlIGN4PSIzNCIgY3k9IjExIiByPSI0Ii8+PC9nPjwvc3ZnPgo=" type="image/svg+xml" />
-    <style>:root {
-  --ink: #173e47;
-  --muted: #526a70;
-  --sky: #bdebf5;
-  --blue: #0c5c74;
-  --paper: #fff;
-  --mist: #f0f6f5;
-  --line: #d9e4e3;
-  --max: 1240px;
-}
-* {
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
-}
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-button,
-a,
-input,
-select,
-textarea,
-summary {
-  -webkit-tap-highlight-color: transparent;
-}
-button {
-  cursor: pointer;
-}
-a,
-button {
-  touch-action: manipulation;
-}
-img {
-  display: block;
-  max-width: 100%;
-  object-fit: cover;
-}
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
-}
-h1,
-h2,
-h3 {
-  line-height: 1.08;
-}
-h1,
-h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.045em;
-}
-h2 {
-  font-size: clamp(2.6rem, 4.5vw, 4.3rem);
-  margin-bottom: 0;
-}
-h2 em {
-  color: var(--blue);
-  font-weight: 400;
-}
-h3 {
-  font-size: 1.4rem;
-  letter-spacing: -0.035em;
-}
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
-  outline: 3px solid #16819f;
-  outline-offset: 5px;
-}
-.wrap {
-  width: min(var(--max), calc(100% - 96px));
-  margin-inline: auto;
-}
-.section {
-  padding-block: 100px;
-}
-.eyebrow {
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  font-weight: 700;
-  margin-bottom: 22px;
-  line-height: 1.6;
-}
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  border: 1px solid var(--ink);
-  padding: 15px 24px;
-  min-height: 50px;
-  border-radius: 7px;
-  background: var(--ink);
-  color: white;
-  font-size: 0.83rem;
-  font-weight: 700;
-  line-height: 1.35;
-  transition:
-    background 0.18s,
-    transform 0.18s;
-}
-.button:hover {
-  background: #285963;
-  transform: translateY(-2px);
-}
-.button.sky {
-  background: var(--sky);
-  color: var(--ink);
-  border-color: var(--sky);
-}
-.button.sky:hover {
-  background: #d6f6fc;
-}
-.button.outline {
-  background: transparent;
-  color: var(--ink);
-  border-color: #afc7c9;
-}
-.button.outline:hover {
-  background: #e0eeee;
-}
-.button.small {
-  padding: 12px 18px;
-  min-height: 44px;
-}
-.text-link {
-  display: inline-flex;
-  gap: 22px;
-  align-items: center;
-  min-height: 44px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  border: 0;
-  border-bottom: 1px solid #91aeb3;
-  background: none;
-  padding: 0;
-  color: var(--ink);
-}
-.text-link:hover {
-  color: var(--blue);
-}
-.actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 25px;
-}
-[hidden] {
-  display: none !important;
-}
-.skip {
-  position: fixed;
-  left: 20px;
-  top: -80px;
-  padding: 12px;
-  background: white;
-  z-index: 100;
-}
-.skip:focus {
-  top: 10px;
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(255, 255, 255, 0.98);
-  border-bottom: 1px solid var(--line);
-}
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 88px;
-  gap: 25px;
-}
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  line-height: 1;
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: -0.06em;
-}
-.brand svg {
-  width: 43px;
-  height: 43px;
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.brand-light {
-  font-weight: 400;
-}
-.brand small {
-  display: block;
-  font-size: 0.48rem;
-  letter-spacing: 0.34em;
-  margin-top: 8px;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 29px;
-  font-size: 0.77rem;
-  font-weight: 600;
-}
-.nav-links > a:not(.button) {
-  padding-block: 12px;
-}
-.nav-links > a:not(.button):hover {
-  text-decoration: underline;
-  text-underline-offset: 7px;
-}
-.menu-toggle {
-  display: none;
-}
-.hero {
-  min-height: 640px;
-  height: calc(100svh - 88px);
-  max-height: 900px;
-  position: relative;
-  background: #173e47;
-  color: white;
-  display: flex;
-  align-items: center;
-  padding-bottom: 65px;
-}
-.hero-photo,
-.hero-shade {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.hero-photo {
-  object-position: center 62%;
-}
-.hero-shade {
-  background:
-    linear-gradient(90deg, rgba(8, 30, 39, 0.78), rgba(8, 30, 39, 0.15) 80%),
-    linear-gradient(0deg, rgba(8, 30, 39, 0.55), transparent 40%);
-}
-.hero-content {
-  position: relative;
-  padding-top: 35px;
-}
-.hero h1 {
-  font-size: clamp(4.5rem, 7.6vw, 7.4rem);
-  line-height: 0.98;
-  margin: 26px 0 28px;
-  max-width: 850px;
-}
-.hero h1 em {
-  color: #d0eff6;
-  font-weight: 400;
-}
-.hero-copy {
-  font-size: 1rem;
-  line-height: 1.8;
-  margin-bottom: 33px;
-  color: #f0f7f8;
-}
-.light {
-  color: #edf8fc;
-}
-.dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 10px;
-  background: var(--sky);
-  border-radius: 50%;
-}
-.hero-link {
-  font-size: 0.8rem;
-  border-bottom: 1px solid #ffffff88;
-  padding: 12px 0;
-}
-.hero-link span {
-  margin-left: 16px;
-}
-.hero-bottom {
-  position: absolute;
-  bottom: 30px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid #ffffff45;
-  padding-top: 20px;
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-}
-.hero-bottom > span:last-child {
-  letter-spacing: 0;
-  font-size: 0.75rem;
-}
-.hero-bottom > span:last-child > span {
-  margin-left: 20px;
-}
-.intro-strip {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  border-bottom: 1px solid var(--line);
-  padding-block: 34px;
-}
-.intro-strip p {
-  line-height: 1.5;
-  font-size: 0.91rem;
-  margin: 0;
-}
-.intro-strip > span {
-  font-size: 0.78rem;
-  color: var(--muted);
-  display: flex;
-  gap: 16px;
-  align-items: center;
-}
-.intro-strip > span:before {
-  content: "✧";
-  font-size: 1.5rem;
-  color: var(--blue);
-}
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 50px;
-  margin-bottom: 40px;
-}
-.intro {
-  color: var(--muted);
-  font-size: 0.91rem;
-  line-height: 1.9;
-  margin: 0;
-}
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 30px;
-}
-.chip {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 50px;
-  padding: 11px 20px;
-  min-height: 44px;
-  font-size: 0.76rem;
-  color: var(--ink);
-}
-.chip[aria-pressed="true"] {
-  background: var(--ink);
-  color: white;
-  border-color: var(--ink);
-}
-.chip:hover {
-  border-color: var(--ink);
-}
-.destination-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 23px;
-}
-.destination-image {
-  height: 310px;
-  border-radius: 10px;
-  position: relative;
-  overflow: hidden;
-  display: block;
-  background: var(--mist);
-}
-.destination-image:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(10, 35, 40, 0.25), transparent 50%);
-}
-.destination-image img {
-  width: 100%;
-  height: 100%;
-  transition: transform 0.4s;
-}
-.destination-image:hover img {
-  transform: scale(1.045);
-}
-.image-tag {
-  position: absolute;
-  top: 15px;
-  left: 14px;
-  border-radius: 4px;
-  background: #fffdf5ed;
-  color: var(--ink);
-  padding: 6px 9px;
-  font-size: 0.52rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-.round-arrow {
-  position: absolute;
-  bottom: 16px;
-  right: 16px;
-  border-radius: 50%;
-  background: white;
-  color: var(--ink);
-  width: 35px;
-  height: 35px;
-  display: grid;
-  place-items: center;
-  z-index: 1;
-  font-size: 1.2rem;
-}
-.location {
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  margin: 21px 0 10px;
-  color: var(--blue);
-}
-.destination h3 {
-  font-size: 1.22rem;
-  margin-bottom: 12px;
-}
-.destination > p:not(.location) {
-  font-size: 0.83rem;
-  line-height: 1.8;
-  color: var(--muted);
-  margin-bottom: 14px;
-}
-.routes-section {
-  background: var(--mist);
-}
-.route-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-.route-card {
-  padding: 30px;
-  border: 1px solid #d3e2e1;
-  border-radius: 12px;
-  background: #fff;
-  display: flex;
-  flex-direction: column;
-}
-.route-card.featured {
-  background: #dceef0;
-  border-color: #aecfd4;
-}
-.route-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-}
-.route-number {
-  font-family: Georgia, serif;
-  font-size: 2.2rem;
-  color: #64888f;
-}
-.pill {
-  border: 1px solid #a6c0c5;
-  border-radius: 30px;
-  padding: 5px 10px;
-  font-size: 0.58rem;
-  letter-spacing: 0.09em;
-  font-weight: 700;
-}
-.route-card h3 {
-  font-family: Georgia, serif;
-  font-size: 2.5rem;
-  font-weight: 400;
-  margin-bottom: 20px;
-}
-.route-card > p {
-  font-size: 0.82rem;
-  color: var(--muted);
-}
-.route-card ul {
-  padding: 20px 0;
-  list-style: none;
-  border-block: 1px solid var(--line);
-  margin: 0 0 20px;
-  font-size: 0.76rem;
-  line-height: 2.4;
-}
-.route-card li:before {
-  content: "↗";
-  margin-right: 10px;
-  color: var(--blue);
-}
-.route-card .route-note {
-  font-size: 0.7rem;
-  min-height: 35px;
-}
-.route-card .button {
-  margin-top: auto;
-  justify-content: space-between;
-  padding-inline: 17px;
-}
-.essence {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 95px;
-}
-.essence-photo {
-  height: 550px;
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.essence-photo img {
-  height: 100%;
-  width: 100%;
-  object-position: 60%;
-}
-.essence-photo:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #123843bb, transparent 60%);
-}
-.essence-photo > span {
-  position: absolute;
-  bottom: 28px;
-  left: 30px;
-  color: white;
-  z-index: 1;
-  font-size: 0.76rem;
-  letter-spacing: 0.13em;
-  line-height: 1.8;
-}
-.essence-copy > p:not(.eyebrow) {
-  color: var(--muted);
-  font-size: 0.91rem;
-  margin: 23px 0 0;
-}
-.essence-values {
-  margin-top: 32px;
-  border-top: 1px solid var(--line);
-  padding-top: 25px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-}
-.essence-values span {
-  font-size: 0.63rem;
-  color: var(--blue);
-  display: block;
-  margin-bottom: 8px;
-}
-.essence-values strong {
-  font-size: 0.84rem;
-}
-.essence-values p {
-  font-size: 0.77rem;
-  color: var(--muted);
-  line-height: 1.7;
-  margin-top: 7px;
-}
-.planning {
-  background: #143f49;
-  color: white;
-}
-.planner-grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 100px;
-  align-items: start;
-}
-.planning h2 {
-  font-size: clamp(3.1rem, 5vw, 4.8rem);
-}
-.planning h2 em {
-  color: var(--sky);
-}
-.planner-intro > p:not(.eyebrow) {
-  color: #d6e7e9;
-  font-size: 0.91rem;
-  max-width: 370px;
-  margin: 25px 0;
-}
-.steps {
-  list-style: none;
-  padding: 0;
-  font-size: 0.82rem;
-  margin: 35px 0;
-}
-.steps li {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin: 17px 0;
-}
-.steps span {
-  display: grid;
-  place-items: center;
-  border: 1px solid #739ca3;
-  border-radius: 50%;
-  width: 29px;
-  height: 29px;
-  font-size: 0.7rem;
-}
-.planner-intro .planner-note {
-  font-size: 0.72rem !important;
-  border-top: 1px solid #517780;
-  padding-top: 22px;
-}
-.planner-panel {
-  background: white;
-  color: var(--ink);
-  padding: 36px;
-  border-radius: 12px;
-  min-width: 0;
-}
-.planner-panel h3 {
-  font-size: 1.35rem;
-  margin-bottom: 9px;
-}
-.form-intro,
-.trip-result > p {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-.fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 19px 16px;
-  margin-top: 25px;
-}
-label,
-legend {
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-.full {
-  grid-column: 1/-1;
-}
-input:not([type="checkbox"]),
-select,
-textarea {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin-top: 7px;
-  padding: 11px 12px;
-  background: #f7f9f8;
-  border: 1px solid #c5d5d6;
-  border-radius: 5px;
-  color: var(--ink);
-  font-size: 16px;
-  min-height: 47px;
-}
-select {
-  padding-right: 23px;
-}
-textarea {
-  resize: vertical;
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-input[type="date"] {
-  appearance: none;
-}
-input[type="checkbox"] {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--ink);
-  flex-shrink: 0;
-}
-.optional {
-  font-weight: 400;
-  font-size: 0.65rem;
-  color: var(--muted);
-}
-fieldset {
-  border: 0;
-  padding: 0;
-  margin: 22px 0;
-}
-legend {
-  padding: 0;
-  margin-bottom: 10px;
-}
-.checks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5px;
-}
-.checks label {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-  font-weight: 400;
-  min-height: 35px;
-}
-.notes-label {
-  display: block;
-}
-.submit {
-  width: 100%;
-  justify-content: space-between;
-  margin-top: 22px;
-}
-.privacy-note {
-  font-size: 0.65rem;
-  color: var(--muted);
-  line-height: 1.7;
-  margin: 15px 0 0;
-}
-.privacy-note a {
-  text-decoration: underline;
-}
-.trip-result textarea {
-  margin: 12px 0 20px;
-}
-.trip-result .actions {
-  gap: 10px;
-}
-.edit-trip {
-  margin-top: 20px;
-}
-.status {
-  margin-top: 12px;
-  font-size: 0.8rem;
-}
-.faq-grid {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 100px;
-}
-.faq-grid .intro {
-  margin-top: 25px;
-}
-.faq details {
-  border-bottom: 1px solid var(--line);
-}
-.faq details:first-child {
-  border-top: 1px solid var(--line);
-}
-summary {
-  cursor: pointer;
-}
-.faq summary {
-  list-style: none;
-  padding: 24px 35px 24px 0;
-  font-weight: 600;
-  font-size: 0.86rem;
-  position: relative;
-}
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-.faq summary:after {
-  content: "+";
-  position: absolute;
-  right: 3px;
-  top: 19px;
-  font-size: 1.35rem;
-  font-weight: 400;
-}
-.faq details[open] summary:after {
-  content: "−";
-}
-.faq details p {
-  font-size: 0.84rem;
-  color: var(--muted);
-  line-height: 1.8;
-  padding-right: 25px;
-  margin-bottom: 25px;
-}
-footer {
-  background: var(--mist);
-}
-.footer-top {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 0.8fr;
-  gap: 30px;
-  padding-block: 55px;
-}
-.footer-brand {
-  font-size: 2.2rem;
-  font-weight: 700;
-  letter-spacing: -0.065em;
-}
-.footer-brand span {
-  font-size: 1.6rem;
-  font-weight: 400;
-  margin-left: 8px;
-  color: var(--blue);
-}
-.footer-top > div > p:not(.eyebrow) {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-top: 10px;
-}
-.footer-top .eyebrow {
-  margin-top: 12px;
-  margin-bottom: 12px;
-  font-size: 0.6rem;
-}
-.footer-top > div > a:not(.footer-brand) {
-  display: block;
-  font-size: 0.8rem;
-  padding-block: 6px;
-}
-.footer-place {
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-align: right;
-  margin-top: 13px;
-  font-weight: 700;
-}
-.footer-place span {
-  display: inline-block;
-  margin-top: 12px;
-  font-size: 0.6rem;
-  font-weight: 400;
-}
-.legal {
-  font-size: 0.74rem;
-  padding-bottom: 24px;
-  color: var(--muted);
-}
-.legal summary {
-  padding-block: 10px;
-  min-height: 44px;
-}
-.legal p {
-  max-width: 900px;
-}
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  border-top: 1px solid #cbdcdd;
-  padding-block: 22px;
-  font-size: 0.65rem;
-  color: var(--muted);
-}
-@media (min-width: 1600px) {
-  .hero-content {
-    padding-top: 0;
-  }
-}
-@media (max-width: 1100px) {
-  .wrap {
-    width: calc(100% - 60px);
-  }
-  .nav-links {
-    gap: 18px;
-  }
-  .destination-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 35px 24px;
-  }
-  .destination-image {
-    height: 340px;
-  }
-  .essence,
-  .planner-grid,
-  .faq-grid {
-    gap: 45px;
-  }
-  .route-card {
-    padding: 24px;
-  }
-  .route-card h3 {
-    font-size: 2.2rem;
-  }
-  .route-card .button {
-    font-size: 0.75rem;
-    padding-inline: 12px;
-  }
-  .hero h1 {
-    font-size: 6.1rem;
-  }
-  .intro-strip > span {
-    gap: 8px;
-    font-size: 0.7rem;
-  }
-}
-@media (max-width: 800px) {
-  .wrap {
-    width: calc(100% - 40px);
-  }
-  .nav {
-    min-height: 76px;
-    flex-wrap: wrap;
-    padding-block: 14px;
-    gap: 0;
-  }
-  .brand {
-    font-size: 1.4rem;
-  }
-  .brand svg {
-    width: 35px;
-    height: 35px;
-  }
-  .menu-toggle {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    background: transparent;
-    border: 1px solid var(--line);
-    border-radius: 5px;
-    padding: 8px 12px;
-    color: var(--ink);
-    font-size: 0.8rem;
-  }
-  .nav-links {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    padding-top: 14px;
-    font-size: 0.8rem;
-  }
-  .js .nav-links:not(.is-open) {
-    display: none;
-  }
-  .js .nav-links.is-open {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    padding-bottom: 10px;
-  }
-  .js .nav-links > a {
-    padding: 12px;
-  }
-  .hero {
-    min-height: 600px;
-    height: calc(90svh - 76px);
-    max-height: 850px;
-  }
-  .hero h1 {
-    font-size: clamp(3.7rem, 11vw, 6rem);
-  }
-  .hero-content {
-    padding-top: 0;
-  }
-  .hero-shade {
-    background:
-      linear-gradient(90deg, #0b2639c9, #0b263954),
-      linear-gradient(0deg, #0b263940, transparent);
-  }
-  .hero-photo {
-    object-position: 61% center;
-  }
-  .hero .eyebrow {
-    font-size: 0.56rem;
-    letter-spacing: 0.12em;
-  }
-  .hero-copy {
-    font-size: 0.9rem;
-  }
-  .hero .actions {
-    gap: 17px;
-  }
-  .hero-bottom {
-    bottom: 24px;
-    font-size: 0.54rem;
-  }
-  .hero-bottom > span:last-child {
-    font-size: 0.64rem;
-  }
-  .intro-strip {
-    flex-wrap: wrap;
-    padding-block: 25px;
-    gap: 15px 25px;
-  }
-  .intro-strip p {
-    width: 100%;
-    font-size: 0.82rem;
-  }
-  .intro-strip p br {
-    display: none;
-  }
-  .intro-strip p strong {
-    margin-left: 4px;
-  }
-  .intro-strip > span {
-    font-size: 0.67rem;
-  }
-  .intro-strip > span:before {
-    font-size: 1.1rem;
-  }
-  .section {
-    padding-block: 65px;
-  }
-  .section-head {
-    display: block;
-    margin-bottom: 30px;
-  }
-  .section-head .intro {
-    margin-top: 24px;
-  }
-  .eyebrow {
-    font-size: 0.6rem;
-    margin-bottom: 17px;
-  }
-  .route-grid {
-    grid-template-columns: 1fr;
-  }
-  .route-card h3 br {
-    display: none;
-  }
-  .route-card h3 {
-    font-size: 2.2rem;
-  }
-  .route-top {
-    margin-bottom: 20px;
-  }
-  .route-card .route-note {
-    min-height: 0;
-  }
-  .route-card .button {
-    font-size: 0.82rem;
-  }
-  .essence {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-  .essence-photo {
-    height: 370px;
-  }
-  .essence-copy {
-    max-width: 570px;
-  }
-  .planner-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-  .planner-intro h2 br:nth-of-type(2) {
-    display: none;
-  }
-  .planner-intro > p:not(.eyebrow) {
-    max-width: 100%;
-  }
-  .steps {
-    margin-block: 23px;
-  }
-  .planning h2 {
-    font-size: 3.5rem;
-  }
-  .planner-panel {
-    padding: 26px;
-  }
-  .faq-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-  }
-  .footer-place {
-    text-align: left;
-  }
-  .footer-bottom {
-    flex-wrap: wrap;
-  }
-  .destination-image {
-    height: 300px;
-  }
-}
-@media (max-width: 480px) {
-  .destination-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-  .destination-image {
-    height: 340px;
-  }
-  .destination h3 {
-    font-size: 1.5rem;
-  }
-  .destination > p:not(.location) {
-    font-size: 0.9rem;
-  }
-  .fields {
-    grid-template-columns: 1fr;
-  }
-  .full {
-    grid-column: auto;
-  }
-  .planner-panel {
-    padding: 23px;
-  }
-  .checks {
-    grid-template-columns: 1fr;
-  }
-  .hero {
-    min-height: 610px;
-  }
-  .hero h1 {
-    font-size: 3.7rem;
-  }
-  .hero .button {
-    font-size: 0.75rem;
-    padding-inline: 18px;
-  }
-  .hero .actions {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .hero-bottom > span:last-child > span {
-    display: none;
-  }
-  .intro-strip {
-    gap: 9px 19px;
-  }
-  .intro-strip > span {
-    font-size: 0.6rem;
-  }
-  .filters {
-    gap: 7px;
-  }
-  .chip {
-    font-size: 0.68rem;
-    padding: 10px 13px;
-  }
-  .footer-top {
-    column-gap: 15px;
-  }
-  .footer-top > div:first-child {
-    grid-column: 1/-1;
-  }
-  .footer-place {
-    grid-column: 1/-1;
-    margin-top: 0;
-  }
-  .footer-bottom > span:nth-child(2) {
-    display: none;
-  }
-  .desktop {
-    display: none;
-  }
-  .hero-copy {
-    max-width: 310px;
-  }
-  .planner-intro h2 {
-    font-size: 3.2rem;
-  }
-  .route-card h3 {
-    font-size: 2rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *:before,
-  *:after {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
-/* Gallery and progressive enhancement */
-.planner-intro h2 em{display:block}
-.planner-grid > *, .fields > * { min-width:0; }
-@media(max-width:800px){.planner-grid{grid-template-columns:minmax(0,1fr)}}
-:root { --ink:#123d51; --blue:#096183; --mist:#f0f8fc; --line:#d9e7ef; }
-.gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
-.gallery-shot{position:relative;overflow:hidden;min-height:230px;border:0;padding:0;border-radius:12px;background:var(--ink);color:white;text-align:left}
-.gallery-shot:first-child{grid-row:span 2;min-height:476px}
-.gallery-shot:last-child{grid-column:span 2}
-.gallery-shot img{width:100%;height:100%;position:absolute;inset:0;transition:transform .4s}
-.gallery-shot:hover img{transform:scale(1.055)}
-.gallery-shot:after{content:'';position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#071e30c9)}
-.gallery-shot span{position:absolute;bottom:22px;left:22px;right:22px;z-index:1;font-size:.95rem;font-weight:600;display:flex;justify-content:space-between;gap:12px}
-.gallery-shot b{font-weight:400}
-.photo-dialog{width:min(1100px,calc(100% - 24px));max-height:92dvh;padding:0;border:0;border-radius:12px;background:#102a38;color:white;overflow:auto}
-.photo-dialog::backdrop{background:#071722e6}
-.photo-dialog img{width:100%;max-height:75dvh;object-fit:contain;background:#10202b}
-.photo-dialog figure{margin:0}.photo-dialog figcaption{padding:18px 24px;font-size:.9rem}
-.photo-dialog .close-photo{position:absolute;top:12px;right:12px;z-index:2;border:1px solid #ffffff80;background:#102a38ec;color:white;min-width:48px;min-height:48px;border-radius:50%;font-size:1.6rem}
-.three-days{margin-top:36px;border-top:1px solid #bed1da;padding-top:24px}
-.three-days summary{font-size:1.05rem;padding:10px 0;color:var(--ink);font-weight:600}
-.days{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:24px 0}
-.days article{border-left:2px solid #68abc2;padding-left:20px}.days h3{font-size:1.05rem}.days p,.three-days>p{font-size:.87rem;color:var(--muted)}
-html:not(.js) .menu-toggle,html:not(.js) .filters{display:none}
-html:not(.js) .gallery-section .gallery-shot{cursor:default}
-@media(max-width:800px){.gallery-grid{grid-template-columns:1fr 1fr}.gallery-shot:first-child{grid-row:auto;grid-column:span 2;min-height:320px}.gallery-shot:last-child{grid-column:span 2}.gallery-shot{min-height:230px}.days{grid-template-columns:1fr;gap:16px}}
-@media(max-width:440px){.gallery-shot{min-height:200px}.gallery-shot span{left:14px;right:14px;bottom:16px;font-size:.78rem}.gallery-shot:first-child{min-height:280px}}
-
-
-/* A personal destination list, shared by discovery cards and the planner. */
-.destination{display:flex;flex-direction:column;min-width:0}
-.destination .add-destination{margin-top:auto;align-self:flex-start;text-align:left}
-.add-destination[aria-pressed="true"]{color:#096183;border-color:#096183}
-.more-destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:23px;margin-top:35px}
-.destination-compact{padding:28px;border:1px solid var(--line);border-radius:12px;background:var(--mist)}
-.destination-compact .compact-tag{font-size:.62rem;font-weight:700;letter-spacing:.11em;color:var(--blue);margin:0 0 20px}
-.destination-compact .location{font-size:.53rem;letter-spacing:.09em;margin:0 0 15px}
-.selection-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:32px;padding:20px 25px;border:1px solid #afd3df;border-radius:10px;background:#eaf6fb}
-.selection-bar p{margin:0;font-size:.85rem}
-.place-picker{margin:24px 0 22px}
-.place-picker legend{font-size:1rem;margin-bottom:8px}
-.place-group{margin-top:18px}
-.place-group h4{margin:0 0 8px;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-.place-options{display:grid;gap:8px}
-.place-option{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;min-height:49px;padding:12px 14px;border:1px solid #c5d5d6;border-radius:7px;text-align:left;background:#fff;color:var(--ink);font-size:.8rem;line-height:1.5}
-.place-option:hover{border-color:var(--blue);background:#f2f9fc}
-.place-option[aria-pressed="true"]{background:#e3f3f9;border-color:#17728c;box-shadow:inset 3px 0 #17728c}
-.place-mark{flex-shrink:0;font-size:1.2rem;font-weight:700;color:var(--blue)}
-.custom-place{border-top:1px solid var(--line);padding-top:20px}
-.custom-place-row{display:flex;align-items:stretch;gap:8px;margin-top:7px}
-.custom-place-row input{margin:0;flex:1}
-.custom-place-row .button{font-size:.75rem;white-space:nowrap;padding-inline:12px}
-.custom-place .form-intro{font-size:.72rem;margin:8px 0 18px}
-.selected-places{padding:19px;background:var(--mist);border:1px solid var(--line);border-radius:9px}
-.selected-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.selected-head h4{font-size:.88rem;line-height:1.5;margin:0}
-#selected-count{display:inline-flex;align-items:center;justify-content:center;min-width:25px;min-height:25px;padding:2px 7px;margin-left:5px;border-radius:20px;background:var(--ink);color:white;font-size:.7rem}
-.selected-head .text-link{font-size:.68rem;min-height:32px}
-#selected-places{list-style:none;padding:0;margin:14px 0 0}
-#selected-places li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.8rem;line-height:1.5}
-#selected-places li>span{min-width:0;overflow-wrap:anywhere}
-.remove-place{flex-shrink:0;background:white;border:1px solid #c5d5d6;border-radius:5px;min-width:44px;min-height:44px;color:var(--ink);font-size:1.1rem}
-.remove-place:hover{background:#dceef5}
-#empty-places{margin:12px 0 0}
-.selection-note{font-size:.7rem;margin:14px 0 0}
-.field-error{color:#9d2935;font-size:.78rem;margin:10px 0}
-html:not(.js) .add-destination{display:none}
-@media(max-width:1100px){.more-destinations{gap:16px}.destination-compact{padding:22px}}
-@media(max-width:800px){.more-destinations{grid-template-columns:1fr}.selection-bar{flex-wrap:wrap;gap:5px}.planner-panel{padding:24px}.planner-grid{gap:35px}.destination-compact{padding:24px}}
-@media(max-width:390px){.custom-place-row{flex-direction:column}.custom-place-row .button{align-self:flex-start}.selected-head{flex-wrap:wrap}.planner-panel{padding:20px}.selected-places{padding:14px}}
-
-
-/* Real destination photographs, with an accessible full-image viewer. */
-.destination-compact.destination-with-photo{padding:0;overflow:hidden;background:#f4f8f7}
-.new-destination-photo{display:block;position:relative;flex-shrink:0;width:100%;padding:0;border:0;aspect-ratio:3/2;overflow:hidden;background:#d8e8eb;text-align:left;color:#fff;cursor:zoom-in}
-.new-destination-photo img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.new-destination-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(7,27,37,.75));pointer-events:none}
-.new-destination-photo:hover img{transform:scale(1.035)}
-.new-destination-photo:focus-visible{outline:3px solid #fff;outline-offset:-6px}
-.photo-place{position:absolute;z-index:1;left:18px;bottom:16px;font-size:.75rem;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 3px #0008}
-.photo-expand{position:absolute;z-index:1;right:14px;top:14px;display:grid;place-items:center;width:36px;height:36px;border:1px solid #ffffffa0;border-radius:50%;background:#173e4780;font-size:1.2rem}
-.destination-body{display:flex;flex:1;flex-direction:column;padding:24px}
-.destination-body>p:not(.location):not(.compact-tag){font-size:.83rem;line-height:1.8;color:var(--muted);margin-bottom:20px}
-.destination-body .compact-tag{margin-bottom:16px}
-.photo-credits{margin-top:4px}
-.photo-credits a{text-decoration:underline;text-underline-offset:3px}
-.photo-credits ul{padding-left:20px;max-width:900px}
-.photo-credits li{margin-bottom:10px}
-@media(max-width:600px){.destination-body>p:not(.location):not(.compact-tag){font-size:.9rem}}
-@media(prefers-reduced-motion:reduce){.new-destination-photo img{transition:none}}
-
-/* Keep the language choice visible on desktop and mobile. */
-.language-switch { display:flex; align-items:center; gap:2px; padding:3px; border:1px solid var(--line); border-radius:7px; font-size:.72rem; white-space:nowrap; order:4; }
-.language-switch a { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:8px 10px; border-radius:4px; }
-.language-switch a[aria-current="page"] { color:#fff; background:var(--ink); font-weight:700; }
-.language-switch a:not([aria-current]):hover { background:var(--mist); }
-.nav { gap:20px; }
-.nav-links { gap:20px; margin-left:auto; }
-@media (min-width:801px) and (max-width:1100px) {
-  .nav { flex-wrap:wrap; gap:10px 20px; padding-block:12px; }
-  .language-switch { order:2; margin-left:auto; }
-  .nav-links { order:3; width:100%; justify-content:flex-end; }
-}
-@media (max-width:800px) {
-  .nav { display:grid; grid-template-columns:1fr auto; gap:8px 12px; }
-  .brand { grid-column:1; grid-row:1; }
-  .menu-toggle { grid-column:2; grid-row:1; justify-self:end; }
-  .language-switch { grid-column:1 / -1; grid-row:2; justify-self:end; font-size:.72rem; }
-  .language-switch a { min-height:36px; }
-  .nav-links { grid-column:1 / -1; grid-row:3; margin:0; }
-  .hero { height:calc(90svh - 122px); }
-  html { scroll-padding-top:150px; }
-}
-</style>
-    
-    
-  <link rel="stylesheet" href="hero-carousel.css?v=20261007" />
-<style>
-/* Destination-specific galleries: add further photo buttons inside each track. */
-.gallery-grid.destination-galleries{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-.destination-galleries .destination-gallery{min-width:0}
-.destination-galleries .destination-gallery h3{margin:0 0 10px;font-size:1.15rem}
-.destination-galleries .gallery-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding-bottom:5px;scrollbar-width:thin}
-.destination-galleries .gallery-track .gallery-shot{flex:0 0 100%;width:100%;height:clamp(220px,28vw,360px);min-height:0;scroll-snap-align:start;grid-row:auto;grid-column:auto}
-@media(max-width:620px){.gallery-grid.destination-galleries{grid-template-columns:minmax(0,1fr);gap:24px}.destination-galleries .gallery-track .gallery-shot{height:clamp(220px,62vw,340px)}}
-</style>
-</head>
+    <link rel="icon" href="icon.svg" />
+    <link rel="preload" href="fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="calixtours.css" />
+  </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+      <symbol id="i-photos" viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="15" rx="2"/><path d="m5 15 5-5 4 4 2-2 5 4M2 7v12a2 2 0 0 0 2 2h13"/><circle cx="16" cy="7.5" r="1"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M21.6 11.8a9.5 9.5 0 0 1-14 8.4l-5.3 1.4 1.4-5A9.5 9.5 0 1 1 21.6 11.8Z"/><path fill="currentColor" stroke="none" d="M8 6.8q-.9.9-.9 2.4c0 2.7 4.3 7.6 8.2 7.6 1.6 0 2.6-1.4 2.5-2.4-.1-.4-2.4-1.6-2.7-1.5-.3 0-1 1.2-1.4 1.3-.7.1-3.4-2-3.7-3.2-.1-.3 1.1-1.2 1-1.6l-1-2.5c-.2-.6-1.6-.6-2-.1Z"/></symbol>
+    </svg>
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="wrap nav">
-        <a class="brand" href="#inicio" aria-label="Calixtours, inicio"
-          ><svg viewBox="0 0 44 44" aria-hidden="true">
-            <path d="M4 31 16 12l9 14 6-8 10 13M6 36h33M14 26l3-5 5 7" />
-            <circle cx="32" cy="10" r="4" /></svg
-          ><span
-            >Calix<span class="brand-light">tours</span
-            ><small>EL SALVADOR</small></span
-          ></a
-        >
-        <nav class="language-switch" aria-label="Idioma"><a href="./" lang="es" hreflang="es" aria-current="page">Español</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-controls="menu"
-          aria-expanded="false"
-        >
-          Menú <span aria-hidden="true">☰</span>
-        </button>
+        <a class="brand" href="#inicio" aria-label="Calixtours, inicio">
+          <svg class="mark" viewBox="0 0 54 44" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g class="sun"><path d="M15 20a12 12 0 0 1 24 0M27 1v3M17 4l1.5 2.6M10 11l2.5 1.5M37 4l-1.5 2.6M44 11l-2.5 1.5"/></g>
+            <path d="m2 30 14-12 10 8 9-11 17 14M9 32q8-4 18 0t18 0M15 38q5-2 12 0t12 0"/>
+          </svg>
+          Calixtours
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menú"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
         <nav id="menu" class="nav-links" aria-label="Navegación principal">
-          <a href="#destinos">Destinos</a><a href="#recorridos">Recorridos</a
-          ><a href="#galeria">Galería</a
-          ><a href="#preguntas">Preguntas</a
-          ><a class="button small" href="#planifica"
-            >Planea tu viaje <span aria-hidden="true">↗</span></a
-          >
+          <a href="#destinos">Destinos</a>
+          <a href="#recorridos">Recorridos</a>
+          <a href="#galeria">Galería</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#preguntas">Preguntas</a>
+          <a class="mobile-plan" href="#planifica">Planear mi viaje <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
         </nav>
+        <details class="language-switch">
+          <summary aria-label="Idioma, español"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg>ES<svg class="icon chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <nav aria-label="Idioma"><a href="index.html" lang="es" hreflang="es" aria-current="page">Español</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
+        </details>
+        <a class="button plan" href="#planifica">Planear mi viaje <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
       </div>
     </header>
     <main id="contenido">
       <section class="hero" id="inicio" aria-labelledby="hero-title">
-        <img
-          class="hero-photo"
-          src="images/espiritu-1.jpg"
-          width="1280"
-          height="509"
-          alt="Vista del Golfo de Fonseca desde Conchagua"
-          fetchpriority="high"
-        />
+        <img class="hero-photo" src="images/coatepeque-1.jpg" width="1280" height="960" fetchpriority="high" alt="Las aguas turquesas de Coatepeque" />
         <div class="hero-shade"></div>
         <div class="wrap hero-content">
-          <p class="eyebrow light">
-            <span class="dot"></span> VIAJES PRIVADOS · EL SALVADOR
-          </p>
-          <h1 id="hero-title">El Salvador,<br /><em>a tu manera.</em></h1>
-          <p class="hero-copy">
-            Desde Espíritu de la Montaña hasta las playas del Pacífico. Descubre El Salvador a tu ritmo con un viaje privado para tu familia o amigos.
-          </p>
+          <p class="eyebrow">Viajes privados en El Salvador</p>
+          <h1 id="hero-title">El Salvador,<br/><em>a tu manera.</em></h1>
+          <p class="hero-copy">Explora volcanes, lagos y playas del Pacífico con recorridos privados para hasta 6 personas.</p>
           <div class="actions">
-            <a class="button sky" href="#planifica"
-              >Solicitar cotización
-              <span aria-hidden="true">↗</span></a
-            ><a class="hero-link" href="#recorridos"
-              >Explorar recorridos <span aria-hidden="true">→</span></a
-            >
+            <a class="button gold" href="#destinos">Explorar destinos <svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="button glass" href="#galeria"><svg class="icon photos" aria-hidden="true"><use href="#i-photos"/></svg> Ver galería</a>
           </div>
         </div>
         <div class="wrap hero-bottom">
-          <span>01 / ESPÍRITU DE LA MONTAÑA</span
-          ><span>La Unión · El Salvador <span aria-hidden="true">↙</span></span>
+          <div class="carousel-controls">
+            <button type="button" class="circle hero-prev" aria-label="Destino anterior"><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="circle hero-next" aria-label="Destino siguiente"><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <span class="counter"><span id="index">01</span><span class="progress"></span>06</span>
+            <button type="button" class="playback" aria-label="Reproducir presentación" data-play="Reproducir presentación" data-pause="Pausar presentación">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14"/></svg>
+            </button>
+          </div>
+          <a class="hero-album" href="#galeria" data-album="coatepeque">
+            <svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> <span aria-live="polite">Lago de Coatepeque, Santa Ana</span>
+            </a>
+          <div class="previews"></div>
         </div>
       </section>
-      <div class="intro-strip wrap">
-        <p>Menos rutina.<br /><strong>Más historias que contar.</strong></p>
-        <span>Montaña y miradores</span><span>Lagos y naturaleza</span
-        ><span>Mar y aventura</span>
-      </div>
-      <section
-        class="section wrap"
-        id="destinos"
-        aria-labelledby="destinos-title"
-      >
+      <section class="section wrap" id="destinos" aria-labelledby="destinos-title">
         <div class="section-head">
           <div>
-            <p class="eyebrow">ELIGE LO QUE TE MUEVE</p>
-            <h2 id="destinos-title">
-              Aquí empieza<br /><em>tu próxima historia.</em>
-            </h2>
+            <p class="eyebrow">Explora por región</p>
+            <h2 id="destinos-title">Destinos <em>destacados</em></h2>
           </div>
-          <p class="intro">
-            Destinos destacados de oriente, centro y occidente.<br />Agrega tus favoritos y arma un viaje a tu manera.
-          </p>
-        </div>
-        <div class="filters" role="group" aria-label="Filtrar destinos por zona">
-          <button type="button" class="chip" aria-pressed="true" data-filter="todos">Todos los destinos</button>
-          <button type="button" class="chip" aria-pressed="false" data-filter="oriente">Oriente</button>
-          <button type="button" class="chip" aria-pressed="false" data-filter="centro">Centro</button>
-          <button type="button" class="chip" aria-pressed="false" data-filter="occidente">Occidente</button>
+          <div class="filters" role="group" aria-label="Filtrar destinos por zona">
+            <button type="button" class="chip" aria-pressed="true" data-filter="todos">Todos</button>
+            <button type="button" class="chip" aria-pressed="false" data-filter="oriente">Oriente</button>
+            <button type="button" class="chip" aria-pressed="false" data-filter="centro">Centro</button>
+            <button type="button" class="chip" aria-pressed="false" data-filter="occidente">Occidente</button>
+          </div>
         </div>
         <p class="sr-only" id="filter-status" role="status"></p>
         <div class="destination-grid">
-          <article class="destination" data-category="montana" data-region="oriente">
-            <a
-              class="destination-image"
-              href="#planifica"
-              data-destination="Espíritu de la Montaña"
-              ><img
-                src="images/espiritu-1.jpg"
-                alt="Vista del Golfo de Fonseca desde Conchagua"
-                width="1280"
-                height="509"
-                loading="lazy"
-              /><span class="image-tag">MONTAÑA & MIRADORES</span
-              ><span class="round-arrow" aria-hidden="true">↗</span
-              ><span class="sr-only">Planear un viaje a Espíritu de la Montaña</span></a
-            >
-            <p class="location">CONCHAGUA · LA UNIÓN</p>
+          <article class="destination" data-category="espiritu" data-region="oriente" data-title="Espíritu de la Montaña, Conchagua, La Unión" data-cover="espiritu-2">
+            <a class="destination-image" href="#galeria" data-album="espiritu" aria-label="Ver fotos de Espíritu de la Montaña">
+              <img src="images/thumbs/espiritu-2.webp" alt="La luz del atardecer sobre el golfo" loading="lazy"/>
+              <span class="image-tag"><svg class="icon photos" aria-hidden="true"><use href="#i-photos"/></svg> 3 fotos</span>
+              <span class="location"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> Conchagua, La Unión</span>
+            </a>
             <h3>Espíritu de la Montaña</h3>
-            <p>
-              Contempla el Golfo de Fonseca desde el mirador Espíritu de la Montaña, en Conchagua. Consulta las opciones de acceso al amanecer.
-            </p>
-            <button type="button" class="text-link add-destination" data-place="Espíritu de la Montaña" aria-pressed="false" aria-label="Agregar Espíritu de la Montaña a mi viaje">+ Agregar a mi viaje</button>
+            <p>Desde el mirador de Conchagua puedes ver las islas del golfo de Fonseca. Pregunta por las salidas al amanecer.</p>
+            <button type="button" class="text-link add-destination" data-place="Espíritu de la Montaña" aria-pressed="false">+ Agregar a mi viaje</button>
           </article>
-          <article class="destination" data-category="agua" data-region="occidente">
-            <a
-              class="destination-image"
-              href="#planifica"
-              data-destination="Lago de Coatepeque"
-              ><img
-                src="images/coatepeque-1.jpg"
-                alt="Vista panorámica del lago de Coatepeque"
-                width="1280"
-                height="960"
-                loading="lazy"
-              /><span class="image-tag">LAGO & DESCANSO</span
-              ><span class="round-arrow" aria-hidden="true">↗</span
-              ><span class="sr-only"
-                >Planear un viaje al lago de Coatepeque</span
-              ></a
-            >
-            <p class="location">SANTA ANA · OCCIDENTE</p>
+          <article class="destination" data-category="tunco" data-region="centro" data-title="Playa El Tunco, La Libertad" data-cover="tunco-2">
+            <a class="destination-image" href="#galeria" data-album="tunco" aria-label="Ver fotos de Playa El Tunco">
+              <img src="images/thumbs/tunco-2.webp" alt="La formación rocosa de El Tunco" loading="lazy"/>
+              <span class="image-tag"><svg class="icon photos" aria-hidden="true"><use href="#i-photos"/></svg> 4 fotos</span>
+              <span class="location"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> La Libertad</span>
+            </a>
+            <h3>Playa El Tunco</h3>
+            <p>Explora la costa de La Libertad y espera el atardecer frente a la silueta de la roca de El Tunco.</p>
+            <button type="button" class="text-link add-destination" data-place="El Tunco · Puerto de La Libertad" aria-pressed="false">+ Agregar a mi viaje</button>
+          </article>
+          <article class="destination" data-category="coatepeque" data-region="occidente" data-title="Lago de Coatepeque, Santa Ana" data-cover="coatepeque-1">
+            <a class="destination-image" href="#galeria" data-album="coatepeque" aria-label="Ver fotos de Lago de Coatepeque">
+              <img src="images/thumbs/coatepeque-1.webp" alt="Las aguas turquesas de Coatepeque" loading="lazy"/>
+              <span class="image-tag"><svg class="icon photos" aria-hidden="true"><use href="#i-photos"/></svg> 4 fotos</span>
+              <span class="location"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> Santa Ana</span>
+            </a>
             <h3>Lago de Coatepeque</h3>
-            <p>
-              Agua azul, un horizonte de montañas y tiempo para bajar el ritmo.
-            </p>
-            <button type="button" class="text-link add-destination" data-place="Lago de Coatepeque" aria-pressed="false" aria-label="Agregar Lago de Coatepeque a mi viaje">+ Agregar a mi viaje</button>
+            <p>Contempla la caldera desde un mirador y baja hasta la orilla para almorzar frente al lago.</p>
+            <button type="button" class="text-link add-destination" data-place="Lago de Coatepeque" aria-pressed="false">+ Agregar a mi viaje</button>
           </article>
-          <article class="destination" data-category="montana" data-region="occidente">
-            <a
-              class="destination-image"
-              href="#planifica"
-              data-destination="Volcán de Santa Ana"
-              ><img
-                src="images/santa-ana-1.jpg"
-                alt="Laguna del cráter del volcán de Santa Ana"
-                width="1280"
-                height="960"
-                loading="lazy"
-              /><span class="image-tag">SENDERISMO & NATURALEZA</span
-              ><span class="round-arrow" aria-hidden="true">↗</span
-              ><span class="sr-only"
-                >Planear un viaje al volcán de Santa Ana</span
-              ></a
-            >
-            <p class="location">SANTA ANA · OCCIDENTE</p>
+          <article class="destination" data-category="santa-ana" data-region="occidente" data-title="Volcán de Santa Ana" data-cover="santa-ana-1">
+            <a class="destination-image" href="#galeria" data-album="santa-ana" aria-label="Ver fotos de Volcán de Santa Ana">
+              <img src="images/thumbs/santa-ana-1.webp" alt="La laguna verde del Ilamatepec" loading="lazy"/>
+              <span class="image-tag"><svg class="icon photos" aria-hidden="true"><use href="#i-photos"/></svg> 3 fotos</span>
+              <span class="location"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> Santa Ana</span>
+            </a>
             <h3>Volcán de Santa Ana</h3>
-            <p>
-              El camino es parte de la aventura. El cráter, un recuerdo
-              inolvidable.
-            </p>
-            <button type="button" class="text-link add-destination" data-place="Volcán de Santa Ana" aria-pressed="false" aria-label="Agregar Volcán de Santa Ana a mi viaje">+ Agregar a mi viaje</button>
+            <p>Sube por los senderos del Ilamatepec hasta el borde del cráter para ver su laguna de color verde.</p>
+            <button type="button" class="text-link add-destination" data-place="Volcán de Santa Ana" aria-pressed="false">+ Agregar a mi viaje</button>
           </article>
-          <article class="destination" data-category="agua" data-region="oriente">
-            <a
-              class="destination-image"
-              href="#planifica"
-              data-destination="Playa El Cuco"
-              ><img
-                src="images/cuco-1.jpg"
-                alt="Costa del Pacífico en la playa El Cuco"
-                width="1280"
-                height="960"
-                loading="lazy"
-              /><span class="image-tag">PLAYA & DESCANSO</span
-              ><span class="round-arrow" aria-hidden="true">↗</span
-              ><span class="sr-only"
-                >Planear un viaje a la playa El Cuco</span
-              ></a
-            >
-            <p class="location">SAN MIGUEL · ORIENTE</p>
+          <article class="destination" data-category="centro" data-region="centro" data-title="Centro Histórico, San Salvador" data-cover="centro-2">
+            <a class="destination-image" href="#galeria" data-album="centro" aria-label="Ver fotos de Centro Histórico">
+              <img src="images/thumbs/centro-2.webp" alt="El centro histórico de San Salvador al anochecer" loading="lazy"/>
+              <span class="image-tag"><svg class="icon photos" aria-hidden="true"><use href="#i-photos"/></svg> 3 fotos</span>
+              <span class="location"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> San Salvador</span>
+            </a>
+            <h3>Centro Histórico</h3>
+            <p>Recorre las plazas del centro de San Salvador entre la Catedral Metropolitana y el Palacio Nacional.</p>
+            <button type="button" class="text-link add-destination" data-place="Centro Histórico de San Salvador" aria-pressed="false">+ Agregar a mi viaje</button>
+          </article>
+          <article class="destination" data-category="cuco" data-region="oriente" data-title="Playa El Cuco, San Miguel" data-cover="cuco-3">
+            <a class="destination-image" href="#galeria" data-album="cuco" aria-label="Ver fotos de Playa El Cuco">
+              <img src="images/thumbs/cuco-3.webp" alt="La playa de El Cuco a marea baja" loading="lazy"/>
+              <span class="image-tag"><svg class="icon photos" aria-hidden="true"><use href="#i-photos"/></svg> 3 fotos</span>
+              <span class="location"><svg class="icon pin" aria-hidden="true"><use href="#i-pin"/></svg> San Miguel</span>
+            </a>
             <h3>Playa El Cuco</h3>
-            <p>
-              Disfruta de la costa del Pacífico, la gastronomía local y un día de descanso junto al mar.
-            </p>
-            <button type="button" class="text-link add-destination" data-place="Playa El Cuco" aria-pressed="false" aria-label="Agregar Playa El Cuco a mi viaje">+ Agregar a mi viaje</button>
+            <p>Camina por la arena oscura de El Cuco y prueba los sabores de la costa oriental junto al Pacífico.</p>
+            <button type="button" class="text-link add-destination" data-place="Playa El Cuco" aria-pressed="false">+ Agregar a mi viaje</button>
           </article>
         </div>
-      <div class="more-destinations" id="mas-destinos"><article class="destination destination-compact destination-with-photo" data-category="cultura" data-region="centro">
-      <button type="button" class="new-destination-photo" data-photo aria-label="Ampliar fotografía de Playa El Tunco">
-        <img src="images/tunco-1.jpg" alt="Costa del Pacífico en El Tunco" width="960" height="713" loading="lazy" decoding="async">
-        <span class="photo-place" aria-hidden="true">Playa El Tunco</span><span class="photo-expand" aria-hidden="true">↗</span>
-      </button>
-      <div class="destination-body">
-      <p class="compact-tag">PLAYA & ATARDECER</p><h3>El Tunco · Puerto de La Libertad</h3><p class="location">LA LIBERTAD · CENTRO</p><p>Brisa del Pacífico, sabores junto al mar y tiempo para disfrutar de la costa.</p>
-      <button type="button" class="text-link add-destination" data-place="El Tunco · Puerto de La Libertad" aria-pressed="false" aria-label="Agregar El Tunco · Puerto de La Libertad a mi viaje">+ Agregar a mi viaje</button>
-    </div>
-    </article><article class="destination destination-compact destination-with-photo" data-category="cultura" data-region="centro">
-      <button type="button" class="new-destination-photo" data-photo aria-label="Ampliar fotografía de Palacio Nacional">
-        <img src="images/centro-1.jpg" alt="Plaza Gerardo Barrios y Palacio Nacional" width="960" height="592" loading="lazy" decoding="async">
-        <span class="photo-place" aria-hidden="true">Palacio Nacional</span><span class="photo-expand" aria-hidden="true">↗</span>
-      </button>
-      <div class="destination-body">
-      <p class="compact-tag">CIUDAD & CULTURA</p><h3>Centro Histórico de San Salvador</h3><p class="location">SAN SALVADOR · CENTRO</p><p>Plazas, arquitectura y rincones para conocer la historia y la vida de la capital.</p>
-      <button type="button" class="text-link add-destination" data-place="Centro Histórico de San Salvador" aria-pressed="false" aria-label="Agregar Centro Histórico de San Salvador a mi viaje">+ Agregar a mi viaje</button>
-    </div>
-    </article></div><div class="selection-bar" hidden id="selection-bar"><p><strong id="selection-count">0 lugares</strong> en tu idea de viaje</p><a class="text-link" href="#planifica">Ver y editar mi lista <span aria-hidden="true">↗</span></a></div><p class="sr-only" id="destination-status" role="status"></p></section>
+        <div class="selection-bar" hidden id="selection-bar"><p><strong id="selection-count">0 lugares</strong> en tu idea de viaje</p><a class="text-link" href="#planifica">Ver y editar mi lista <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a></div><p class="sr-only" id="destination-status" role="status"></p></section>
       <section
         class="routes-section section"
         id="recorridos"
@@ -1583,7 +194,7 @@ html:not(.js) .add-destination{display:none}
               </h2>
             </div>
             <p class="intro">
-              Estas propuestas son un punto de partida.<br />La ruta, los
+              Estas propuestas son un punto de partida. <br />La ruta, los
               servicios y el precio se confirman<br class="desktop" />
               según tu fecha y tu grupo.
             </p>
@@ -1606,7 +217,7 @@ html:not(.js) .add-destination{display:none}
                 class="button outline"
                 href="#planifica"
                 data-destination="Ruta de Oriente"
-                >Personalizar esta idea <span aria-hidden="true">↗</span></a
+                >Personalizar esta idea <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a
               >
             </article>
             <article class="route-card featured">
@@ -1628,7 +239,7 @@ html:not(.js) .add-destination{display:none}
                 class="button"
                 href="#planifica"
                 data-destination="Ruta de Occidente"
-                >Personalizar esta idea <span aria-hidden="true">↗</span></a
+                >Personalizar esta idea <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a
               >
             </article>
             <article class="route-card">
@@ -1648,14 +259,124 @@ html:not(.js) .add-destination{display:none}
                 class="button outline"
                 href="#planifica"
                 data-destination="Viaje a mi medida"
-                >Diseñar mi viaje <span aria-hidden="true">↗</span></a
+                >Diseñar mi viaje <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a
               >
             </article>
           </div>
-        <details class="three-days"><summary>¿Y si lo unes todo? Una idea de 3 días y 2 noches</summary><div class="days"><article><h3>Día 1 · Espíritu de la Montaña</h3><p>Salida propuesta desde San Miguel, visita a Espíritu de la Montaña y primera noche según la ruta acordada.</p></article><article><h3>Día 2 · Coatepeque</h3><p>Traslado hacia el lago y tiempo para disfrutar del paisaje. Disfruta de la gastronomía local y una segunda noche de alojamiento, si está incluida en tu cotización.</p></article><article><h3>Día 3 · Santa Ana</h3><p>Caminata propuesta al volcán y regreso a San Miguel. El ritmo del grupo y las condiciones pueden requerir otra actividad.</p></article></div><p>Itinerario orientativo. Transporte, dos noches de hotel, actividades, entradas y guía deben detallarse en la cotización. Alimentación y gastos personales se consideran aparte. Horarios, acceso y tiempos de traslado por confirmar.</p><a class="text-link" href="#planifica" data-destination="Ruta de 3 días / 2 noches">Personalizar esta ruta <span aria-hidden="true">↗</span></a></details></div>
+        <details class="three-days"><summary>¿Y si lo unes todo? Una idea de 3 días y 2 noches</summary><div class="days"><article><h3>Día 1 · Espíritu de la Montaña</h3><p>Salida propuesta desde San Miguel, visita a Espíritu de la Montaña y primera noche según la ruta acordada.</p></article><article><h3>Día 2 · Coatepeque</h3><p>Traslado hacia el lago y tiempo para disfrutar del paisaje. Disfruta de la gastronomía local y una segunda noche de alojamiento, si está incluida en tu cotización.</p></article><article><h3>Día 3 · Santa Ana</h3><p>Caminata propuesta al volcán y regreso a San Miguel. El ritmo del grupo y las condiciones pueden requerir otra actividad.</p></article></div><p>Itinerario orientativo. Transporte, dos noches de hotel, actividades, entradas y guía deben detallarse en la cotización. Alimentación y gastos personales se consideran aparte. Horarios, acceso y tiempos de traslado por confirmar.</p><a class="text-link" href="#planifica" data-destination="Ruta de 3 días / 2 noches">Personalizar esta ruta <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a></details></div>
       </section>
-      <section class="section wrap gallery-section" id="galeria" aria-labelledby="gallery-title"><div class="section-head"><div><p class="eyebrow">UNA VENTANA A EL SALVADOR</p><h2 id="gallery-title">Descubre nuestros<br><em>destinos.</em></h2></div><p class="intro">Una pequeña pausa para imaginarte aquí.<br>Toca una fotografía para verla en grande.</p></div><div class="gallery-grid destination-galleries"><div class="destination-gallery"><h3 id="gallery-destination-1">Espíritu de la Montaña</h3><div class="gallery-track" aria-labelledby="gallery-destination-1"><button class="gallery-shot" type="button" aria-label="Ampliar Golfo de Fonseca · Vista de la zona"><img src="images/espiritu-1.jpg" alt="Golfo de Fonseca · Vista de la zona" width="1280" height="509" loading="lazy" decoding="async"><span>Golfo de Fonseca · Vista de la zona<b aria-hidden="true">⤢</b></span></button></div></div><div class="destination-gallery"><h3 id="gallery-destination-2">Playa El Cuco</h3><div class="gallery-track" aria-labelledby="gallery-destination-2"><button class="gallery-shot" type="button" aria-label="Ampliar Playa El Cuco"><img src="images/cuco-1.jpg" alt="Playa El Cuco" width="1280" height="960" loading="lazy" decoding="async"><span>Playa El Cuco<b aria-hidden="true">⤢</b></span></button><button class="gallery-shot" type="button" aria-label="Ampliar Costa de El Cuco"><img src="images/cuco-2.jpg" alt="Costa de El Cuco" width="1280" height="960" loading="lazy" decoding="async"><span>Costa de El Cuco<b aria-hidden="true">⤢</b></span></button><button class="gallery-shot" type="button" aria-label="Ampliar Panorama de El Cuco"><img src="images/cuco-3.jpg" alt="Panorama de El Cuco" width="1280" height="960" loading="lazy" decoding="async"><span>Panorama de El Cuco<b aria-hidden="true">⤢</b></span></button></div></div><div class="destination-gallery"><h3 id="gallery-destination-3">Lago de Coatepeque</h3><div class="gallery-track" aria-labelledby="gallery-destination-3"><button class="gallery-shot" type="button" aria-label="Ampliar Lago de Coatepeque"><img src="images/coatepeque-1.jpg" alt="Lago de Coatepeque" width="1280" height="960" loading="lazy" decoding="async"><span>Lago de Coatepeque<b aria-hidden="true">⤢</b></span></button><button class="gallery-shot" type="button" aria-label="Ampliar Vista del lago"><img src="images/coatepeque-2.jpg" alt="Vista del lago" width="1280" height="960" loading="lazy" decoding="async"><span>Vista del lago<b aria-hidden="true">⤢</b></span></button><button class="gallery-shot" type="button" aria-label="Ampliar Amanecer en Coatepeque"><img src="images/coatepeque-3.jpg" alt="Amanecer en Coatepeque" width="1280" height="960" loading="lazy" decoding="async"><span>Amanecer en Coatepeque<b aria-hidden="true">⤢</b></span></button></div></div><div class="destination-gallery"><h3 id="gallery-destination-4">Volcán de Santa Ana</h3><div class="gallery-track" aria-labelledby="gallery-destination-4"><button class="gallery-shot" type="button" aria-label="Ampliar Laguna del cráter"><img src="images/santa-ana-1.jpg" alt="Laguna del cráter" width="1280" height="960" loading="lazy" decoding="async"><span>Laguna del cráter<b aria-hidden="true">⤢</b></span></button><button class="gallery-shot" type="button" aria-label="Ampliar Cráter del volcán"><img src="images/santa-ana-2.jpg" alt="Cráter del volcán" width="1280" height="960" loading="lazy" decoding="async"><span>Cráter del volcán<b aria-hidden="true">⤢</b></span></button><button class="gallery-shot" type="button" aria-label="Ampliar Volcán de Santa Ana"><img src="images/santa-ana-3.jpg" alt="Volcán de Santa Ana" width="1280" height="960" loading="lazy" decoding="async"><span>Volcán de Santa Ana<b aria-hidden="true">⤢</b></span></button></div></div></div></section>
-<section class="section wrap essence" id="nosotros">
+      <section class="section gallery-section" id="galeria" aria-labelledby="gallery-title">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Galería fotográfica</p>
+              <h2 id="gallery-title">El Salvador <em>en imágenes</em></h2>
+            </div>
+            <label class="album-picker"><svg class="icon photos" aria-hidden="true"><use href="#i-photos"/></svg>
+              <select id="album" aria-label="Filtrar galería">
+                <option value="all">Todas las fotos (20)</option>
+                <optgroup label="Colecciones">
+                  <option value="mountains">Volcanes y miradores (6)</option>
+                  <option value="pacific">Costa del Pacífico (7)</option>
+                  <option value="dusk">Al caer la tarde (3)</option>
+                </optgroup>
+                <optgroup label="Por destino">
+                <option value="espiritu">Espíritu de la Montaña (3)</option>
+                <option value="coatepeque">Lago de Coatepeque (4)</option>
+                <option value="santa-ana">Volcán de Santa Ana (3)</option>
+                <option value="cuco">Playa El Cuco (3)</option>
+                <option value="tunco">Playa El Tunco (4)</option>
+                <option value="centro">Centro Histórico (3)</option>
+                </optgroup>
+              </select>
+            </label>
+          </div>
+          <div class="gallery-grid" id="gallery-grid">
+            <a class="gallery-shot" href="images/coatepeque-4.webp" data-group="coatepeque" data-shot="coatepeque-4">
+              <img src="images/thumbs/coatepeque-4.webp" alt="Las laderas que rodean el lago" loading="lazy"/>
+              <span>Lago de Coatepeque <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/centro-2.webp" data-group="centro" data-shot="centro-2">
+              <img src="images/thumbs/centro-2.webp" alt="El centro histórico de San Salvador al anochecer" loading="lazy"/>
+              <span>Centro Histórico <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/santa-ana-2.jpg" data-group="santa-ana" data-shot="santa-ana-2">
+              <img src="images/thumbs/santa-ana-2.webp" alt="Paredes del cráter y laguna volcánica" loading="lazy"/>
+              <span>Volcán de Santa Ana <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/tunco-1.jpg" data-group="tunco" data-shot="tunco-1">
+              <img src="images/thumbs/tunco-1.webp" alt="El sol se pone detrás de la roca de El Tunco" loading="lazy"/>
+              <span>Playa El Tunco <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/espiritu-1.jpg" data-group="espiritu" data-shot="espiritu-1">
+              <img src="images/thumbs/espiritu-1.webp" alt="El golfo de Fonseca desde Conchagua" loading="lazy"/>
+              <span>Espíritu de la Montaña <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/cuco-1.jpg" data-group="cuco" data-shot="cuco-1">
+              <img src="images/thumbs/cuco-1.webp" alt="Reflejos en la arena de El Cuco" loading="lazy"/>
+              <span>Playa El Cuco <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/coatepeque-3.jpg" data-group="coatepeque" data-shot="coatepeque-3">
+              <img src="images/thumbs/coatepeque-3.webp" alt="Un muelle en la orilla de Coatepeque" loading="lazy"/>
+              <span>Lago de Coatepeque <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/tunco-2.webp" data-group="tunco" data-shot="tunco-2">
+              <img src="images/thumbs/tunco-2.webp" alt="La formación rocosa de El Tunco" loading="lazy"/>
+              <span>Playa El Tunco <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/centro-3.webp" data-group="centro" data-shot="centro-3">
+              <img src="images/thumbs/centro-3.webp" alt="La Catedral Metropolitana de San Salvador" loading="lazy"/>
+              <span>Centro Histórico <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/espiritu-2.webp" data-group="espiritu" data-shot="espiritu-2">
+              <img src="images/thumbs/espiritu-2.webp" alt="La luz del atardecer sobre el golfo" loading="lazy"/>
+              <span>Espíritu de la Montaña <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/cuco-2.jpg" data-group="cuco" data-shot="cuco-2">
+              <img src="images/thumbs/cuco-2.webp" alt="Palmeras y olas en Playa El Cuco" loading="lazy"/>
+              <span>Playa El Cuco <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/santa-ana-3.jpg" data-group="santa-ana" data-shot="santa-ana-3">
+              <img src="images/thumbs/santa-ana-3.webp" alt="El volcán de Santa Ana entre árboles" loading="lazy"/>
+              <span>Volcán de Santa Ana <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/coatepeque-1.jpg" data-group="coatepeque" data-shot="coatepeque-1">
+              <img src="images/thumbs/coatepeque-1.webp" alt="Las aguas turquesas de Coatepeque" loading="lazy"/>
+              <span>Lago de Coatepeque <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/tunco-3.webp" data-group="tunco" data-shot="tunco-3">
+              <img src="images/thumbs/tunco-3.webp" alt="La luz del Pacífico en la arena" loading="lazy"/>
+              <span>Playa El Tunco <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/espiritu-3.webp" data-group="espiritu" data-shot="espiritu-3">
+              <img src="images/thumbs/espiritu-3.webp" alt="El volcán de Conchagua desde la costa" loading="lazy"/>
+              <span>Espíritu de la Montaña <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/cuco-3.jpg" data-group="cuco" data-shot="cuco-3">
+              <img src="images/thumbs/cuco-3.webp" alt="La playa de El Cuco a marea baja" loading="lazy"/>
+              <span>Playa El Cuco <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/santa-ana-1.jpg" data-group="santa-ana" data-shot="santa-ana-1">
+              <img src="images/thumbs/santa-ana-1.webp" alt="La laguna verde del Ilamatepec" loading="lazy"/>
+              <span>Volcán de Santa Ana <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/centro-1.jpg" data-group="centro" data-shot="centro-1">
+              <img src="images/thumbs/centro-1.webp" alt="El Palacio Nacional en la plaza Gerardo Barrios" loading="lazy"/>
+              <span>Centro Histórico <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/coatepeque-2.jpg" data-group="coatepeque" data-shot="coatepeque-2">
+              <img src="images/thumbs/coatepeque-2.webp" alt="La caldera del lago desde las alturas" loading="lazy"/>
+              <span>Lago de Coatepeque <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+            <a class="gallery-shot" href="images/tunco-4.webp" data-group="tunco" data-shot="tunco-4">
+              <img src="images/thumbs/tunco-4.webp" alt="Mirador en la costa de La Libertad" loading="lazy"/>
+              <span>Playa El Tunco <svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></span>
+            </a>
+          </div>
+          <button type="button" class="button outline" id="show-all" aria-controls="gallery-grid" aria-expanded="false"><span>Ver las 20 fotos</span><span>Ver menos</span> <svg class="icon down" aria-hidden="true"><use href="#i-down"/></svg></button>
+        </div>
+      </section>
+      <section class="section wrap essence" id="nosotros">
         <div class="essence-photo">
           <img
             src="images/cuco-1.jpg"
@@ -1663,7 +384,7 @@ html:not(.js) .add-destination{display:none}
             height="960"
             alt="Costa del Pacífico en la playa El Cuco"
             loading="lazy"
-          /><span>HECHO DE LUGARES.<br />Y DE MOMENTOS.</span>
+          /><span>HECHO DE LUGARES. <br />Y DE MOMENTOS.</span>
         </div>
         <div class="essence-copy">
           <p class="eyebrow">NUESTRA ESENCIA</p>
@@ -1700,10 +421,10 @@ html:not(.js) .add-destination{display:none}
           <div class="planner-intro">
             <p class="eyebrow">DA EL PRIMER PASO</p>
             <h2 id="plan-title">
-              Tu próxima<br />escapada,<br /><em>empieza aquí.</em>
+              Tu próxima <br />escapada <em>empieza aquí.</em>
             </h2>
             <p>
-              Tu viaje empieza con tus lugares favoritos. Agrégalos a la lista, incluye otro que tengas en mente y prepara un resumen para compartir.
+              Elige los destinos, el punto de recogida y el número de viajeros. Te confirmaremos la disponibilidad y enviaremos una cotización personalizada en dólares.
             </p>
             <ol class="steps">
               <li><span>1</span>Agrega los lugares que quieres visitar.</li>
@@ -1798,7 +519,7 @@ html:not(.js) .add-destination{display:none}
                   placeholder="Preferencias o detalles que ayuden a preparar tu viaje. Evita incluir información sensible."
                 ></textarea></label
               ><button class="button submit" type="submit">
-                Preparar mi viaje <span aria-hidden="true">↗</span>
+                Preparar mi viaje <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg>
               </button>
               <p class="privacy-note">
                 Tus respuestas se procesan en este navegador. Solo se comparten
@@ -1824,14 +545,14 @@ html:not(.js) .add-destination{display:none}
               <label for="trip-summary">Tu consulta, lista para compartir</label
               ><textarea id="trip-summary" rows="12" readonly></textarea>
               <div class="actions">
-                <a class="button" id="whatsapp-trip" target="_blank" rel="noopener noreferrer" hidden>Enviar por WhatsApp ↗</a>
-                <a class="button outline" id="email-trip" hidden>Enviar por correo ↗</a>
+                <a class="button" id="whatsapp-trip" target="_blank" rel="noopener noreferrer" hidden>Enviar por WhatsApp <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+                <a class="button outline" id="email-trip" hidden>Enviar por correo <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
                 <button type="button" class="button outline" id="copy-trip">Copiar resumen</button>
                 <button type="button" class="button outline" id="share-trip" hidden>Compartir</button>
               </div>
               <p class="form-intro">Si no se abre tu aplicación de correo, copia el resumen y envíalo a <a href="mailto:calixtours0@gmail.com">calixtours0@gmail.com</a>.</p>
               <button type="button" class="text-link edit-trip" id="edit-trip">
-                ← Editar mi viaje
+                <svg class="icon arrow back" aria-hidden="true"><use href="#i-arrow"/></svg> Editar mi viaje
               </button>
               <p class="status" id="copy-status" role="status"></p>
             </section>
@@ -1843,7 +564,7 @@ html:not(.js) .add-destination{display:none}
           <p class="eyebrow">ANTES DE SALIR</p>
           <h2>Buen viaje.<br /><em>Cero dudas.</em></h2>
           <p class="intro">
-            Lo que conviene saber<br />antes de preparar la mochila.
+            Lo que conviene saber <br />antes de preparar la mochila.
           </p>
         </div>
         <div class="faq"><details><summary>¿Puedo combinar varios destinos o agregar otro lugar?</summary><p>Sí. Usa “Agregar a mi viaje” o elige varios lugares en el planificador. También puedes escribir otro destino y quitar lugares de tu lista. Los días disponibles, los traslados y los accesos determinan qué combinación es viable; tu selección es una consulta para personalizar el recorrido.</p></details>
@@ -1902,8 +623,8 @@ html:not(.js) .add-destination{display:none}
     <footer>
       <div class="wrap footer-top">
         <div>
-          <a class="footer-brand" href="#inicio">Calixtours<span>↗</span></a>
-          <p>Un país pequeño.<br />Recuerdos inmensos.</p>
+          <a class="footer-brand" href="#inicio">Calixtours<span><svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></span></a>
+          <p>Un país pequeño. <br />Recuerdos inmensos.</p>
         </div>
         <div>
           <p class="eyebrow">DESCUBRE</p>
@@ -1937,15 +658,54 @@ html:not(.js) .add-destination{display:none}
             condiciones específicas se acuerdan antes de contratar. Las fuentes y licencias de las fotografías se detallan a continuación.
           </p>
         </details>
-        <details class="photo-credits"><summary>Créditos fotográficos</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Conchagua,_Golfo_de_Fonseca.jpg" target="_blank" rel="noopener noreferrer">Conchagua, Golfo de Fonseca.jpg</a> — Raúl Arias, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:El_Cuco_San_Miguel_El_Salvador_Playa_2011.jpg" target="_blank" rel="noopener noreferrer">El Cuco San Miguel El Salvador Playa 2011.jpg</a> — Ll1324, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:El_Cuco_beach,_El_Salvador.JPG" target="_blank" rel="noopener noreferrer">El Cuco beach, El Salvador.JPG</a> — Wikimedia Commons, <a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:El_Cuco,_El_Salvador_-_panoramio_(2).jpg" target="_blank" rel="noopener noreferrer">El Cuco, El Salvador - panoramio (2).jpg</a> — davidjoviera, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Lago_de_coatepeque_de_color.jpg" target="_blank" rel="noopener noreferrer">Lago de coatepeque de color.jpg</a> — JMRAFFi, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Coatepeque_Vista.jpg" target="_blank" rel="noopener noreferrer">Coatepeque Vista.jpg</a> — JMRAFFi, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Lago_de_Coatepeque-El_Salvador.JPG" target="_blank" rel="noopener noreferrer">Lago de Coatepeque-El Salvador.JPG</a> — ElmerGuevara, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Laguna_crat%C3%A9rica_del_Volc%C3%A1n_de_Santa_Ana_-_El_Salvador.jpg" target="_blank" rel="noopener noreferrer">Laguna cratérica del Volcán de Santa Ana - El Salvador.jpg</a> — Erneestoo, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Crat%C3%A8re_du_Volcan_de_Santa_Ana,_Salvador.jpg" target="_blank" rel="noopener noreferrer">Cratère du Volcan de Santa Ana, Salvador.jpg</a> — Emberlifi, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_de_Santa_Ana.jpg" target="_blank" rel="noopener noreferrer">Volcán de Santa Ana.jpg</a> — JMRAFFi, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:El_tunco.png" target="_blank" rel="noopener noreferrer">El tunco.png</a> — Rebevon11, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li><li><a href="https://commons.wikimedia.org/wiki/File:Centro-historico-san-salvador.png" target="_blank" rel="noopener noreferrer">Centro-historico-san-salvador.png</a> — Idea SV, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li></ul><p>Fotografías de Wikimedia Commons, redimensionadas y convertidas a JPEG; mantienen sus licencias.</p></details>
+        <details class="photo-credits"><summary>Créditos fotográficos</summary><ul>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Conchagua,_Golfo_de_Fonseca.jpg" target="_blank" rel="noopener noreferrer">Conchagua, Golfo de Fonseca.jpg</a> — Raúl Arias, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:El_Cuco_San_Miguel_El_Salvador_Playa_2011.jpg" target="_blank" rel="noopener noreferrer">El Cuco San Miguel El Salvador Playa 2011.jpg</a> — Ll1324, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:El_Cuco_beach,_El_Salvador.JPG" target="_blank" rel="noopener noreferrer">El Cuco beach, El Salvador.JPG</a> — Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:El_Cuco,_El_Salvador_-_panoramio_(2).jpg" target="_blank" rel="noopener noreferrer">El Cuco, El Salvador - panoramio (2).jpg</a> — davidjoviera, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Lago_de_coatepeque_de_color.jpg" target="_blank" rel="noopener noreferrer">Lago de coatepeque de color.jpg</a> — JMRAFFi, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Coatepeque_Vista.jpg" target="_blank" rel="noopener noreferrer">Coatepeque Vista.jpg</a> — JMRAFFi, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Lago_de_Coatepeque-El_Salvador.JPG" target="_blank" rel="noopener noreferrer">Lago de Coatepeque-El Salvador.JPG</a> — ElmerGuevara, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Laguna_crat%C3%A9rica_del_Volc%C3%A1n_de_Santa_Ana_-_El_Salvador.jpg" target="_blank" rel="noopener noreferrer">Laguna cratérica del Volcán de Santa Ana - El Salvador.jpg</a> — Erneestoo, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Crat%C3%A8re_du_Volcan_de_Santa_Ana,_Salvador.jpg" target="_blank" rel="noopener noreferrer">Cratère du Volcan de Santa Ana, Salvador.jpg</a> — Emberlifi, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Volc%C3%A1n_de_Santa_Ana.jpg" target="_blank" rel="noopener noreferrer">Volcán de Santa Ana.jpg</a> — JMRAFFi, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:El_tunco.png" target="_blank" rel="noopener noreferrer">El tunco.png</a> — Rebevon11, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Centro-historico-san-salvador.png" target="_blank" rel="noopener noreferrer">Centro-historico-san-salvador.png</a> — Idea SV, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Golfo_de_Fonseca_al_atardecer.jpg" target="_blank" rel="noopener noreferrer">Golfo de Fonseca al atardecer.jpg</a> — Raúl Arias, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:ConchaguaVolcano.jpg" target="_blank" rel="noopener noreferrer">ConchaguaVolcano.jpg</a> — Rick Wunderman, Smithsonian Institution, <a href="https://creativecommons.org/publicdomain/mark/1.0/">Dominio público</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Playa_el_tuco_rocoso.jpg" target="_blank" rel="noopener noreferrer">Playa el tuco rocoso.jpg</a> — William Adach, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Tunco1.jpg" target="_blank" rel="noopener noreferrer">Tunco1.jpg</a> — Rafael Colindres, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:-_Beach_-.jpg" target="_blank" rel="noopener noreferrer">- Beach -.jpg</a> — Ale Cardenas.S, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Plaza-barrios-san-salvador.png" target="_blank" rel="noopener noreferrer">Plaza-barrios-san-salvador.png</a> — Idea SV, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_del_Divino_Salvador_del_Mundo.jpg" target="_blank" rel="noopener noreferrer">Catedral Metropolitana del Divino Salvador del Mundo.jpg</a> — Josekiss, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Coatepeque_-_santa_ana_by_mimamor.png" target="_blank" rel="noopener noreferrer">Coatepeque - santa ana by mimamor.png</a> — MIMAMOR, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</li>
+        </ul><p>Fotografías de Wikimedia Commons. Versiones para web en JPEG o WebP, con cambios de tamaño y compresión bajo sus respectivas licencias.</p></details>
       </div>
       <div class="wrap footer-bottom">
         <span>© <span id="year">2026</span> Calixtours</span
         ><span>Con esencia salvadoreña.</span
-        ><a href="#inicio">Volver arriba ↑</a>
+        ><a href="#inicio">Volver arriba <svg class="icon down up" aria-hidden="true"><use href="#i-down"/></svg></a>
       </div>
     </footer>
-  <dialog class="photo-dialog" id="photo-dialog" aria-label="Fotografía ampliada"><button type="button" class="close-photo" aria-label="Cerrar fotografía">×</button><figure><img id="expanded-photo" alt=""><figcaption id="photo-caption"></figcaption></figure></dialog>
+  <a class="whatsapp" href="https://wa.me/19722777553" target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp" hidden><svg class="icon whatsapp" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+  <dialog id="photo-dialog" aria-label="Visor de fotografías">
+    <div class="viewer-head">
+      <span class="viewer-title"></span>
+      <span class="viewer-count"></span>
+      <button type="button" class="circle close-photo" aria-label="Cerrar"><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="stage">
+      <img id="expanded-photo" alt=""/>
+      <button type="button" class="circle photo-prev" aria-label="Foto anterior"><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="circle photo-next" aria-label="Foto siguiente"><svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+    <p id="photo-caption" aria-live="polite"></p>
+    <div class="filmstrip"></div>
+    <div class="actions">
+      <button type="button" class="button gold add-destination"></button>
+      <a class="button glass" href="#planifica">Ver mi viaje <svg class="icon external" aria-hidden="true"><use href="#i-external"/></svg></a>
+    </div>
+  </dialog>
 <script>/* Contactos de reservas proporcionados por el propietario. El teléfono es solo para WhatsApp. */
 window.CALIXTOURS_CONFIG = Object.freeze({ whatsappNumber: "19722777553", bookingEmail: "calixtours0@gmail.com" });
 
@@ -1971,7 +731,7 @@ document.addEventListener("keydown", (e) => {
     menuButton.focus();
   }
 });
-window.matchMedia("(min-width:801px)").addEventListener("change", closeMenu);
+window.matchMedia("(min-width:981px)").addEventListener("change", closeMenu);
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".site-header")) closeMenu();
 });
@@ -1988,7 +748,6 @@ for (const button of document.querySelectorAll("[data-filter]")) {
     }
     document.querySelector("#filter-status").textContent =
       `${count} destinos para explorar en esta zona.`;
-    document.querySelector(".more-destinations").hidden = !document.querySelector(".more-destinations .destination:not([hidden])");
     document.querySelector(".destination-grid").hidden = !document.querySelector(".destination-grid .destination:not([hidden])");
   });
 }
@@ -2076,8 +835,8 @@ function updatePlaces(message = '') {
     const picked = selectedPlaces.has(placeKey(button.dataset.place));
     button.setAttribute('aria-pressed', String(picked));
     button.setAttribute('aria-label', `${picked ? 'Quitar' : 'Agregar'} ${button.dataset.place} ${picked ? 'de' : 'a'} mi viaje`);
-    if (button.classList.contains('add-destination')) button.textContent = picked ? '✓ Agregado a mi viaje' : '+ Agregar a mi viaje';
-    else button.querySelector('.place-mark').textContent = picked ? '✓' : '+';
+    if (button.classList.contains('add-destination')) button.textContent = picked ? 'Agregado a mi viaje' : '+ Agregar a mi viaje';
+    else button.querySelector('.place-mark').textContent = picked ? '−' : '+';
   }
   const count = selectedPlaces.size;
   document.querySelector('#selected-count').textContent = String(count);
@@ -2236,189 +995,8 @@ shareButton.addEventListener("click", async () => {
 });
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-const photoDialog=document.querySelector('#photo-dialog');
-document.querySelectorAll('.gallery-shot, [data-photo]').forEach(button=>button.addEventListener('click',()=>{
- const original=button.querySelector('img');const expanded=document.querySelector('#expanded-photo');
- expanded.src=original.src;expanded.alt=original.alt;document.querySelector('#photo-caption').textContent=original.alt;
- photoDialog.showModal();document.body.style.overflow='hidden';
-}));
-photoDialog.querySelector('.close-photo').addEventListener('click',()=>photoDialog.close());
-photoDialog.addEventListener('close',()=>{document.body.style.overflow='';});
-photoDialog.addEventListener('click',event=>{if(event.target===photoDialog){const r=photoDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)photoDialog.close();}});
-
-</script><script>
-/* Local pickup suggestions: no API, tracking, location permission or network request. */
-(() => {
-  'use strict';
-  const input = document.querySelector('#pickup-location');
-  const type = document.querySelector('#pickup-type');
-  const container = document.querySelector('#pickup-details');
-  if (!input || !type || !container) return;
-  const en = document.documentElement.lang.startsWith('en');
-  const copy = en ? {
-    help: 'Start typing and choose a suggestion, or enter any other location. This is a short list, not a complete directory. For a city or area, we will arrange the exact address with you.',
-    placeholder: 'Search by name or city, or enter an address',
-    list: 'Suggested pickup locations',
-    empty: 'No suggestions found. You can keep the location you typed.',
-    count: n => `${n} suggestions. Choose one or keep typing.`,
-    selected: name => `Selected: ${name}`,
-    city: 'City or area · exact address to be arranged',
-    airport: 'Airport', hotel: 'Hotel or accommodation',
-    pending: 'exact meeting point to be arranged'
-  } : {
-    help: 'Empieza a escribir y elige una sugerencia, o indica cualquier otro lugar. Es una lista breve, no un directorio completo. Si eliges una ciudad o zona, acordaremos contigo la dirección exacta.',
-    placeholder: 'Busca por nombre o ciudad, o escribe una dirección',
-    list: 'Lugares de recogida sugeridos',
-    empty: 'No encontramos sugerencias. Puedes conservar el lugar que escribiste.',
-    count: n => `${n} sugerencias. Elige una o sigue escribiendo.`,
-    selected: name => `Seleccionado: ${name}`,
-    city: 'Ciudad o zona · dirección exacta por acordar',
-    airport: 'Aeropuerto', hotel: 'Hotel o alojamiento',
-    pending: 'punto exacto por acordar'
-  };
-  const airports = [
-    {name: en ? 'El Salvador International Airport (SAL)' : 'Aeropuerto Internacional de El Salvador (SAL)', aliases: 'comalapa oscar arnulfo romero monseñor san luis talpa', kind: 'airport'},
-    {name: en ? 'Ilopango International Airport' : 'Aeropuerto Internacional de Ilopango', aliases: 'ils san salvador', kind: 'airport'}
-  ];
-  // Hotel names checked against official hotel websites on 2026-10-06.
-  const hotels = [
-    {name: 'Hotel Trópico Inn — San Miguel', aliases: 'tropico roosevelt', kind: 'hotel'},
-    {name: 'Comfort Inn Real San Miguel', aliases: 'san miguel', kind: 'hotel'},
-    {name: 'Barceló San Salvador', aliases: 'barcelo san benito', kind: 'hotel'},
-    {name: 'Quality Hotel Real Aeropuerto — El Salvador', aliases: 'comalapa airport aeropuerto san luis talpa', kind: 'hotel'}
-  ];
-  const cities = ['San Miguel', 'La Unión', 'San Salvador', 'Santa Tecla', 'Antiguo Cuscatlán', 'Santa Ana', 'San Luis Talpa', 'Puerto de La Libertad', 'El Tunco', 'El Zonte', 'El Cuco', 'Conchagua', 'Suchitoto', 'Lago de Coatepeque', 'Usulután', 'San Vicente', 'Zacatecoluca', 'Sonsonate', 'San Alejo', 'Agua Fría, La Unión'].map(name => ({name, kind: 'city'}));
-  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const help = document.createElement('p');
-  help.id = 'pickup-suggestion-help';
-  help.className = 'form-intro pickup-suggestion-help';
-  help.textContent = copy.help;
-  const list = document.createElement('ul');
-  list.id = 'pickup-suggestions';
-  list.className = 'pickup-suggestions';
-  list.setAttribute('role', 'listbox');
-  list.setAttribute('aria-label', copy.list);
-  list.hidden = true;
-  const status = document.createElement('p');
-  status.id = 'pickup-suggestion-status';
-  status.className = 'form-intro pickup-suggestion-status';
-  status.setAttribute('role', 'status');
-  status.setAttribute('aria-live', 'polite');
-  status.setAttribute('aria-atomic', 'true');
-  container.append(list, help, status);
-  input.setAttribute('role', 'combobox');
-  input.setAttribute('aria-autocomplete', 'list');
-  input.setAttribute('aria-controls', list.id);
-  input.setAttribute('aria-expanded', 'false');
-  input.setAttribute('autocomplete', 'off');
-  input.setAttribute('aria-describedby', 'pickup-help pickup-suggestion-help');
-  let results = [];
-  let active = -1;
-  let selecting = false;
-  function close() {
-    list.hidden = true;
-    input.setAttribute('aria-expanded', 'false');
-    input.removeAttribute('aria-activedescendant');
-    active = -1;
-  }
-  function choose(index) {
-    const item = results[index];
-    if (!item) return;
-    input.value = item.kind === 'city' ? `${item.name} (${copy.pending})` : item.name;
-    input.setCustomValidity('');
-    selecting = true;
-    input.dispatchEvent(new Event('input', {bubbles: true}));
-    input.dispatchEvent(new Event('change', {bubbles: true}));
-    close();
-    input.focus({preventScroll: true});
-    selecting = false;
-    status.textContent = copy.selected(item.name);
-  }
-  function render() {
-    if (selecting || input.disabled) return;
-    const terms = normalize(input.value).split(' ').filter(Boolean);
-    const source = type.value === 'airport' ? airports : type.value === 'hotel' ? hotels : cities;
-    results = source.filter(item => {
-      const haystack = normalize(`${item.name} ${item.aliases || ''}`);
-      return terms.every(term => haystack.includes(term));
-    }).slice(0, 6);
-    active = -1;
-    input.removeAttribute('aria-activedescendant');
-    list.replaceChildren();
-    results.forEach((item, index) => {
-      const option = document.createElement('li');
-      option.id = `pickup-option-${index}`;
-      option.setAttribute('role', 'option');
-      option.setAttribute('aria-selected', 'false');
-      const title = document.createElement('strong');
-      title.textContent = item.name;
-      const detail = document.createElement('span');
-      detail.textContent = copy[item.kind];
-      option.append(title, detail);
-      option.addEventListener('mousedown', event => event.preventDefault());
-      option.addEventListener('click', () => choose(index));
-      list.append(option);
-    });
-    list.hidden = !results.length;
-    input.setAttribute('aria-expanded', String(Boolean(results.length)));
-    status.textContent = results.length ? copy.count(results.length) : copy.empty;
-  }
-  function highlight(index) {
-    active = index;
-    [...list.children].forEach((option, i) => option.setAttribute('aria-selected', String(i === active)));
-    const option = list.children[active];
-    if (option) {
-      input.setAttribute('aria-activedescendant', option.id);
-      option.scrollIntoView({block: 'nearest'});
-    }
-  }
-  input.addEventListener('input', render);
-  input.addEventListener('focus', render);
-  input.addEventListener('click', () => { if (list.hidden) render(); });
-  input.addEventListener('keydown', event => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      if (list.hidden) render();
-      if (!results.length) return;
-      const next = event.key === 'ArrowDown' ? (active + 1) % results.length : (active <= 0 ? results.length - 1 : active - 1);
-      highlight(next);
-    } else if (event.key === 'Enter' && !list.hidden && active >= 0) {
-      event.preventDefault();
-      choose(active);
-    } else if (event.key === 'Escape' || event.key === 'Tab') {
-      close();
-      status.textContent = '';
-    }
-  });
-  type.addEventListener('change', () => {
-    close();
-    status.textContent = '';
-    if (!input.disabled) input.placeholder = copy.placeholder;
-  });
-  if (!input.disabled) input.placeholder = copy.placeholder;
-  document.addEventListener('click', event => {
-    if (!container.contains(event.target)) close();
-  });
-  container.addEventListener('focusout', () => {
-    setTimeout(() => { if (!container.contains(document.activeElement)) close(); }, 0);
-  });
-  const style = document.createElement('style');
-  style.textContent = `
-    #pickup-details .pickup-suggestions {list-style:none;margin:6px 0 12px;padding:4px;border:1px solid #b4d5e3;border-radius:12px;background:#fff;max-height:280px;overflow-y:auto;box-shadow:0 8px 24px #173f5610;}
-    #pickup-details .pickup-suggestions[hidden] {display:none;}
-    #pickup-details .pickup-suggestions li {display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:8px;cursor:pointer;min-height:48px;color:#163747;overflow-wrap:anywhere;}
-    #pickup-details .pickup-suggestions li:hover,#pickup-details .pickup-suggestions li[aria-selected="true"] {background:#eaf6fc;outline:2px solid #197795;outline-offset:-2px;}
-    #pickup-details .pickup-suggestions strong {font-size:15px;font-weight:600;}
-    #pickup-details .pickup-suggestions span {font-size:12px;color:#45606d;}
-    #pickup-details .pickup-suggestion-help {margin:8px 0 0;font-size:13px;line-height:1.6;}
-    #pickup-details .pickup-suggestion-status {margin:5px 0 0;font-size:13px;}
-    #pickup-details .pickup-suggestion-status:empty {display:none;}
-  `;
-  document.head.append(style);
-})();
-
 </script>
-<script src="hero-carousel.js?v=20261007"></script>
+<script src="pickup.js"></script>
+<script src="gallery.js"></script>
 </body>
 </html>
-
