@@ -33,6 +33,7 @@
     <link rel="preload" href="fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="calixtours.css?v=booking1" />
+  <link rel="stylesheet" href="analytics.css"/>
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -666,8 +667,7 @@
           <summary>Privacidad y uso del sitio</summary>
           <p>
             El planificador funciona en tu navegador: no guarda tus respuestas
-            en una base de datos ni las envía automáticamente. No utiliza
-            cookies de publicidad ni analítica. Al copiar o compartir el
+            en una base de datos ni las envía automáticamente. Si aceptas las estadísticas, Google Analytics utiliza cookies para contar visitas, país aproximado, tipo de dispositivo, galerías y clics de contacto. No enviamos las respuestas del formulario como datos de analítica. Puedes cambiar tu elección al pie de esta página. Al copiar o compartir el
             resumen, tú eliges el destinatario y la aplicación; esa aplicación
             aplica su propia política de privacidad. El proveedor de alojamiento
             puede tratar datos técnicos necesarios para servir la página.
@@ -678,6 +678,7 @@
             condiciones específicas se acuerdan antes de contratar. Las fuentes y licencias de las fotografías se detallan a continuación.
           </p>
         </details>
+        <button id="analytics-settings" type="button" hidden>Cambiar preferencias de estadísticas</button>
         <details class="photo-credits"><summary>Créditos fotográficos</summary><ul>
           <li><a href="https://commons.wikimedia.org/wiki/File:Conchagua,_Golfo_de_Fonseca.jpg" target="_blank" rel="noopener noreferrer">Conchagua, Golfo de Fonseca.jpg</a> — Raúl Arias, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li>
           <li><a href="https://commons.wikimedia.org/wiki/File:El_Cuco_San_Miguel_El_Salvador_Playa_2011.jpg" target="_blank" rel="noopener noreferrer">El Cuco San Miguel El Salvador Playa 2011.jpg</a> — Ll1324, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>.</li>
@@ -973,5 +974,14 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 <script src="pickup.js"></script>
 <script src="booking.js"></script>
 <script src="gallery.js?v=booking1"></script>
+<aside id="analytics-choice" aria-labelledby="analytics-title" hidden>
+  <strong id="analytics-title">¿Permites las estadísticas de visitas?</strong>
+  <p>Google Analytics usa cookies para medir visitas, galerías y clics. Tus respuestas quedan fuera de las estadísticas. Puedes cambiar tu elección al pie de la página.</p>
+  <div>
+    <button type="button" class="button outline" data-deny>Rechazar</button>
+    <button type="button" class="button" data-allow>Aceptar</button>
+  </div>
+</aside>
+<script src="analytics.js"></script>
 </body>
 </html>

@@ -88,8 +88,10 @@
     const {whatsappNumber, bookingEmail} = window.CALIXTOURS_CONFIG;
     const body = encodeURIComponent(summary.value);
     if (action === "whatsapp-trip") {
+      document.dispatchEvent(new CustomEvent("calixtours:quote", {detail:"whatsapp"}));
       window.open("https://wa.me/" + whatsappNumber + "?text=" + body, "_blank", "noopener,noreferrer");
     } else if (action === "email-trip") {
+      document.dispatchEvent(new CustomEvent("calixtours:quote", {detail:"email"}));
       const subject = encodeURIComponent(text("Cotización de viaje", "Trip quote") + " | Calixtours");
       location.href = "mailto:" + bookingEmail + "?subject=" + subject + "&body=" + body;
     } else {

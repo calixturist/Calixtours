@@ -1,0 +1,10 @@
+#analytics-choice {
+  position: fixed; z-index: 20; inset: auto auto 18px 18px;
+  width: min(440px, calc(100% - 36px)); max-height: 78dvh; overflow: auto;
+  background: white; color: var(--ink); border: 1px solid var(--line);
+  padding: 19px; border-radius: 17px; box-shadow: 0 7px 42px #07272730;
+}
+#analytics-choice p {font-size: .9rem; margin: 6px 0 13px}
+#analytics-choice div {display: flex; gap: 9px; flex-wrap: wrap}
+#analytics-choice .button {flex: 1; min-width: 108px; min-height: 44px; padding: 0 12px}
+#analytics-settings {color: var(--blue); min-height: 44px; font-size: .9rem; text-decoration: underline}

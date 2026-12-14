@@ -33,6 +33,7 @@
     <link rel="preload" href="fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="calixtours.css?v=booking1" />
+  <link rel="stylesheet" href="analytics.css"/>
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -648,12 +649,13 @@
         <details>
           <summary>Privacy and website terms</summary>
           <p>
-            The planner runs in your browser: it does not store your answers in a database or send them automatically. It does not use advertising or analytics cookies. When you copy or share your summary, you choose the recipient and application; that application has its own privacy policy. The hosting provider may process technical data needed to serve the page.
+            The planner runs in your browser: it does not store your answers in a database or send them automatically. If you opt in, Google Analytics uses cookies to measure traffic, approximate country, device type, gallery views, and contact clicks. We don’t send form answers to Analytics. You can change your choice at the bottom of this page. When you copy or share your summary, you choose the recipient and application; that application has its own privacy policy. The hosting provider may process technical data needed to serve the page.
           </p>
           <p>
             The content and trip ideas are for guidance. This page does not confirm availability, prices or bookings. Specific terms are agreed before purchasing a service. Photo sources and licenses are listed below.
           </p>
         </details>
+        <button id="analytics-settings" type="button" hidden>Change analytics preferences</button>
         <details class="photo-credits"><summary>Photo credits</summary><ul>
           <li><a href="https://commons.wikimedia.org/wiki/File:Conchagua,_Golfo_de_Fonseca.jpg" target="_blank" rel="noopener noreferrer">Conchagua, Golfo de Fonseca.jpg</a> — Raúl Arias, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>.</li>
           <li><a href="https://commons.wikimedia.org/wiki/File:El_Cuco_San_Miguel_El_Salvador_Playa_2011.jpg" target="_blank" rel="noopener noreferrer">El Cuco San Miguel El Salvador Playa 2011.jpg</a> — Ll1324, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>.</li>
@@ -954,5 +956,14 @@ document.querySelector("#year").textContent = new Date().getFullYear();
 <script src="pickup.js"></script>
 <script src="booking.js"></script>
 <script src="gallery.js?v=booking1"></script>
+<aside id="analytics-choice" aria-labelledby="analytics-title" hidden>
+  <strong id="analytics-title">Allow analytics cookies?</strong>
+  <p>Google Analytics uses cookies to measure traffic, gallery views, and clicks. We exclude your form answers. You can change your choice in the footer.</p>
+  <div>
+    <button type="button" class="button outline" data-deny>Decline</button>
+    <button type="button" class="button" data-allow>Accept</button>
+  </div>
+</aside>
+<script src="analytics.js"></script>
 </body>
 </html>
