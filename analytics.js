@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const site = "https://calixturist.github.io";
-  if (location.origin !== site || !/^\/Calixtours\/(index\.html|en\.html)?$/.test(location.pathname)) return;
+  if (location.origin !== site || !/^\/Calixtours\/((index|en)\.html|destinos\/([a-z-]+\.html)?|en\/destinations\/([a-z-]+\.html)?)?$/.test(location.pathname)) return;
   if (navigator.globalPrivacyControl || navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
   if (typeof window.fetch !== "function") return;
 
