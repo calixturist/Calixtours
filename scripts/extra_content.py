@@ -85,7 +85,11 @@ NEW_DESTINATIONS = [
         "place_es": "Lago de Ilopango · Apulo",
         "place_en": "Lake Ilopango · Apulo",
         "dept": "San Salvador",
-        "images": [],
+        "images": [
+            ("ilopango-1.jpg", 1280, 720, "El lago de Ilopango desde un mirador", "Lake Ilopango from a viewpoint"),
+            ("ilopango-3.jpg", 1280, 919, "El lago de Ilopango desde la carretera de Santiago Texacuangos", "Lake Ilopango from the Santiago Texacuangos road"),
+            ("ilopango-2.jpg", 1280, 853, "San Salvador, el lago de Ilopango y el volcán de San Vicente", "San Salvador, Lake Ilopango and San Vicente Volcano"),
+        ],
         "es": {
             "title": "Lago de Ilopango y Apulo: qué hacer cerca de San Salvador | Calixtours",
             "desc": "Guía del lago de Ilopango, el lago más grande de El Salvador: Apulo, paseos en lancha, restaurantes y miradores a pocos minutos de San Salvador.",
