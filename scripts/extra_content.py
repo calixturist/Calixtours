@@ -156,7 +156,11 @@ NEW_DESTINATIONS = [
         "place_es": "Ruta de las Flores",
         "place_en": "Ruta de las Flores",
         "dept": "Sonsonate y Ahuachapán",
-        "images": [],
+        "images": [
+            ("flores-3.jpg", 1280, 960, "Vista de Juayúa entre montañas", "View of Juayúa among the mountains"),
+            ("flores-1.jpg", 1280, 853, "Mural de colores en Concepción de Ataco", "Colorful mural in Concepción de Ataco"),
+            ("flores-2.jpg", 1280, 853, "Calle empedrada de Concepción de Ataco", "Cobblestone street in Concepción de Ataco"),
+        ],
         "es": {
             "title": "Ruta de las Flores, El Salvador: pueblos, café y feria de Juayúa | Calixtours",
             "desc": "Guía de la Ruta de las Flores: Nahuizalco, Salcoatitán, Juayúa, Apaneca y Concepción de Ataco. Café, murales, comida típica y tour privado desde San Salvador.",
@@ -233,7 +237,11 @@ NEW_DESTINATIONS = [
         "place_es": "Suchitoto",
         "place_en": "Suchitoto",
         "dept": "Cuscatlán",
-        "images": [],
+        "images": [
+            ("suchitoto-1.jpg", 1280, 960, "Iglesia de Santa Lucía frente a la plaza de Suchitoto", "Santa Lucía Church on Suchitoto’s main square"),
+            ("suchitoto-2.jpg", 1280, 692, "Calles empedradas de Suchitoto", "Cobblestone streets of Suchitoto"),
+            ("suchitoto-3.jpg", 1280, 1112, "Columnas de roca volcánica en la cascada Los Tercios", "Volcanic rock columns at Los Tercios waterfall"),
+        ],
         "es": {
             "title": "Suchitoto, El Salvador: qué hacer en el pueblo colonial | Calixtours",
             "desc": "Guía de Suchitoto: calles empedradas, iglesia de Santa Lucía, talleres de añil, lago Suchitlán y cascada Los Tercios. Tour privado desde San Salvador.",
