@@ -35,7 +35,7 @@
     <link rel="icon" href="icon.svg" />
     <link rel="preload" href="fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="calixtours.css?v=booking1" />
+    <link rel="stylesheet" href="calixtours.css?v=seo2" />
     <link rel="sitemap" type="application/xml" href="sitemap.xml" />
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TravelAgency", "@id": "https://calixturist.github.io/Calixtours/#calixtours", "name": "Calixtours", "url": "https://calixturist.github.io/Calixtours/", "logo": "https://calixturist.github.io/Calixtours/icon.svg", "image": "https://calixturist.github.io/Calixtours/images/coatepeque-1.jpg", "description": "Viajes y tours privados por El Salvador para grupos de 1 a 6 personas, con recogida en aeropuerto, hotel o alojamiento.", "email": "calixtours0@gmail.com", "telephone": "+1-972-277-7553", "currenciesAccepted": "USD", "areaServed": {"@type": "Country", "name": "El Salvador"}, "knowsLanguage": ["es", "en"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": "Lago de Coatepeque", "url": "https://calixturist.github.io/Calixtours/destinos/lago-de-coatepeque.html"}}, {"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": "Volcán de Santa Ana", "url": "https://calixturist.github.io/Calixtours/destinos/volcan-de-santa-ana.html"}}, {"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": "Playa El Tunco", "url": "https://calixturist.github.io/Calixtours/destinos/playa-el-tunco.html"}}, {"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": "Playa El Cuco", "url": "https://calixturist.github.io/Calixtours/destinos/playa-el-cuco.html"}}, {"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": "Espíritu de la Montaña", "url": "https://calixturist.github.io/Calixtours/destinos/espiritu-de-la-montana-conchagua.html"}}, {"@type": "Offer", "itemOffered": {"@type": "TouristTrip", "name": "Centro Histórico de San Salvador", "url": "https://calixturist.github.io/Calixtours/destinos/centro-historico-de-san-salvador.html"}}]}, {"@type": "WebSite", "@id": "https://calixturist.github.io/Calixtours/#website", "name": "Calixtours", "url": "https://calixturist.github.io/Calixtours/", "inLanguage": "es", "publisher": {"@id": "https://calixturist.github.io/Calixtours/#calixtours"}}]}</script>
   </head>
@@ -108,6 +108,7 @@
           <div class="previews"></div>
         </div>
       </section>
+      <aside class="news-strip" aria-label="Novedad"><div class="wrap"><strong>Novedad</strong> El Salvador recibirá un torneo internacional de fútbol playa en 2027. <a href="viajes/futbol-playa-2027-el-salvador.html">Traslados y tours para aficionados →</a></div></aside>
       <section class="section wrap" id="destinos" aria-labelledby="destinos-title">
         <div class="section-head">
           <div>
@@ -659,6 +660,8 @@
           <p class="eyebrow">CONÓCENOS</p>
           <a href="#galeria">Galería</a
           ><a href="destinos/">Guía de destinos</a
+          ><a href="viajes/traslados-aeropuerto-el-salvador.html">Traslados aeropuerto</a
+          ><a href="viajes/futbol-playa-2027-el-salvador.html">Fútbol playa 2027</a
           ><a href="#preguntas">Preguntas frecuentes</a
           ><a href="#privacidad">Privacidad y uso</a>
         </div>
@@ -948,7 +951,7 @@ document.querySelector('#edit-trip').addEventListener('click', () => {
 document.querySelector('.selection-bar a').addEventListener('click', editTrip);
 updatePlaces();
 // Llegadas desde las guías de destinos: ?destino=clave preselecciona el lugar.
-const guidePlace = {"coatepeque": "Lago de Coatepeque", "santa-ana": "Volcán de Santa Ana", "tunco": "El Tunco · Puerto de La Libertad", "cuco": "Playa El Cuco", "espiritu": "Espíritu de la Montaña", "centro": "Centro Histórico de San Salvador"}[new URLSearchParams(location.search).get("destino")];
+const guidePlace = {"coatepeque": "Lago de Coatepeque", "santa-ana": "Volcán de Santa Ana", "tunco": "El Tunco · Puerto de La Libertad", "cuco": "Playa El Cuco", "espiritu": "Espíritu de la Montaña", "centro": "Centro Histórico de San Salvador", "costa-del-sol": "Playa Costa del Sol", "ilopango": "Lago de Ilopango · Apulo", "ruta-flores": "Ruta de las Flores", "suchitoto": "Suchitoto", "futbol-playa": "Viaje para el fútbol playa 2027", "aeropuerto": "Traslado desde el aeropuerto"}[new URLSearchParams(location.search).get("destino")];
 if (guidePlace && addPlace(guidePlace)) updatePlaces();
 document.querySelector("#copy-trip").addEventListener("click", async () => {
   try {

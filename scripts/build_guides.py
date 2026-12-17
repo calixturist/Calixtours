@@ -105,7 +105,7 @@ DESTINATIONS = [
             ("santa-ana-3.jpg", 1280, 960, "El volcán de Santa Ana entre árboles", "Santa Ana Volcano beyond the trees"),
         ],
         "es": {
-            "title": "Volcán de Santa Ana (Ilamatepec): caminata y consejos | Calixtours",
+            "title": "Volcán de Santa Ana (Ilamatepec): caminata, tour y consejos | Calixtours",
             "desc": "Guía para subir al volcán de Santa Ana, el más alto de El Salvador: cómo es la caminata, qué llevar, la laguna del cráter y cómo combinarlo con Coatepeque.",
             "h1": "Volcán de Santa Ana",
             "lead": "El Ilamatepec es el volcán más alto de El Salvador, con unos 2,380 metros sobre el nivel del mar. Desde el borde de su cráter se ve una laguna de color verde y, en días claros, buena parte del occidente del país.",
@@ -457,7 +457,11 @@ DESTINATIONS = [
         "related": ["tunco", "santa-ana"],
     },
 ]
+from extra_content import NEW_DESTINATIONS, LANDINGS  # noqa: E402
+
+DESTINATIONS += NEW_DESTINATIONS
 BY_KEY = {d["key"]: d for d in DESTINATIONS}
+DEFAULT_IMAGE = "coatepeque-1.jpg"
 
 T = {
     "es": {
@@ -468,7 +472,7 @@ T = {
         "hub_lead": "El Salvador es el país más pequeño de Centroamérica, y eso es una ventaja: en pocos días puedes subir a un volcán, almorzar frente a un lago de cráter y ver el atardecer en una playa del Pacífico. Esta guía reúne los destinos que recorremos, ordenados por región.",
         "regions": [
             ("Occidente", "Volcanes, lagos y pueblos de montaña. Es la zona ideal para una primera visita."),
-            ("Centro", "La capital y la costa de La Libertad, a poca distancia del aeropuerto internacional."),
+            ("Centro", "La capital, el lago de Ilopango, Suchitoto y las playas de La Libertad y La Paz, cerca del aeropuerto internacional."),
             ("Oriente", "Playas amplias y tranquilas, y vistas al golfo de Fonseca."),
         ],
         "skip": "Saltar al contenido", "nav_dest": "Destinos", "nav_routes": "Recorridos", "nav_faq": "Preguntas",
@@ -490,6 +494,9 @@ T = {
         "footer": "Viajes privados por El Salvador.",
         "credits": "Fotografías de Wikimedia Commons; créditos y licencias en la página principal.",
         "param": "destino",
+        "services_title": "Servicios para tu viaje",
+        "nav_event": "Fútbol playa 2027",
+        "related_dest": "Destinos cercanos",
     },
     "en": {
         "lang": "en", "locale": "en_US", "home": "en.html", "hub_dir": "en/destinations",
@@ -499,7 +506,7 @@ T = {
         "hub_lead": "El Salvador is the smallest country in Central America, and that works in your favor: in just a few days you can hike a volcano, have lunch by a crater lake and watch the sunset on a Pacific beach. This guide brings together the destinations we visit, by region.",
         "regions": [
             ("Western El Salvador", "Volcanoes, lakes and mountain towns. The ideal area for a first visit."),
-            ("Central El Salvador", "The capital and the La Libertad coast, a short drive from the international airport."),
+            ("Central El Salvador", "The capital, Lake Ilopango, Suchitoto and the beaches of La Libertad and La Paz, close to the international airport."),
             ("Eastern El Salvador", "Wide, quiet beaches and views over the Gulf of Fonseca."),
         ],
         "skip": "Skip to content", "nav_dest": "Destinations", "nav_routes": "Routes", "nav_faq": "FAQ",
@@ -521,6 +528,9 @@ T = {
         "footer": "Private trips in El Salvador.",
         "credits": "Photos from Wikimedia Commons; credits and licenses on the home page.",
         "param": "place",
+        "services_title": "Services for your trip",
+        "nav_event": "Beach soccer 2027",
+        "related_dest": "Nearby destinations",
     },
 }
 REGION_INDEX = {"Occidente": 0, "Centro": 1, "Oriente": 2}
@@ -604,7 +614,7 @@ def header(lang, path, alt_path):
         <nav class="nav-links" aria-label="{'Main' if lang == 'en' else 'Principal'}">
           <a href="{hub}">{t['nav_dest']}</a>
           <a href="{home}#recorridos">{t['nav_routes']}</a>
-          <a href="{home}#preguntas">{t['nav_faq']}</a>
+          <a href="{rel(path, landing_path(lang, LANDINGS[0]))}">{t['nav_event']}</a>
           <a href="{alt_href}" lang="{t['other']}" hreflang="{t['other']}">{other['lang_name']}</a>
         </nav>
         <a class="button small" href="{home}#planifica">{t['quote']}</a>
@@ -654,13 +664,17 @@ def cta(lang, path, d):
 
 def card(lang, path, d):
     t = T[lang]
-    img = d["images"][0]
-    thumb = img[0].rsplit(".", 1)[0] + ".webp"
-    alt = img[3] if lang == "es" else img[4]
     href = rel(path, page_path(lang, d))
+    if d["images"]:
+        img = d["images"][0]
+        thumb = img[0].rsplit(".", 1)[0] + ".webp"
+        alt = img[3] if lang == "es" else img[4]
+        visual = f'<img src="{rel(path, "images/thumbs/" + thumb)}" alt="{e(alt)}" loading="lazy" width="400" height="300" />'
+    else:
+        visual = f'<span class="card-ph" aria-hidden="true">{e(short_name(d, lang))}</span>'
     return f"""          <article class="card">
             <a href="{href}">
-              <img src="{rel(path, 'images/thumbs/' + thumb)}" alt="{e(alt)}" loading="lazy" width="400" height="300" />
+              {visual}
               <span class="card-region">{e(d['region'][0 if lang == 'es' else 1])} · {e(d['dept'])}</span>
               <h3>{e(short_name(d, lang))}</h3>
               <p>{e(d[lang]['lead'])}</p>
@@ -686,7 +700,7 @@ def destination_page(lang, d):
     path = page_path(lang, d)
     alt_path = page_path(t["other"], d)
     hub = page_path(lang)
-    hero = d["images"][0]
+    hero = d["images"][0] if d["images"] else None
     alt = lambda img: img[3] if lang == "es" else img[4]
     jsonld = {
         "@context": "https://schema.org",
@@ -696,7 +710,7 @@ def destination_page(lang, d):
                 "name": c["h1"],
                 "description": c["desc"],
                 "url": url(path),
-                "image": [url("images/" + i[0]) for i in d["images"]],
+                "image": [url("images/" + i[0]) for i in d["images"]] or None,
                 "address": {"@type": "PostalAddress", "addressRegion": d["dept"], "addressCountry": "SV"},
             },
             breadcrumb_ld(lang, [(t["crumb_home"], t["home"] if lang == "en" else ""), (t["crumb_hub"], hub), (c["h1"], path)]),
@@ -709,9 +723,13 @@ def destination_page(lang, d):
             },
         ],
     }
-    out = [head(lang, path, c["title"], c["desc"], hero[0], alt_path, jsonld), header(lang, path, alt_path)]
-    out.append(f"""      <section class="page-hero">
-        <img src="{rel(path, 'images/' + hero[0])}" width="{hero[1]}" height="{hero[2]}" alt="{e(alt(hero))}" fetchpriority="high" />
+    if not d["images"]:
+        del jsonld["@graph"][0]["image"]
+    out = [head(lang, path, c["title"], c["desc"], hero[0] if hero else DEFAULT_IMAGE, alt_path, jsonld), header(lang, path, alt_path)]
+    hero_img = (f'<img src="{rel(path, "images/" + hero[0])}" width="{hero[1]}" height="{hero[2]}" alt="{e(alt(hero))}" fetchpriority="high" />'
+                if hero else "")
+    out.append(f"""      <section class="page-hero{'' if hero else ' plain'}">
+        {hero_img}
         <div class="wrap page-hero-content">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="{rel(path, t['home'])}">{t['crumb_home']}</a> / <a href="{rel(path, hub)}">{t['crumb_hub']}</a> / <span aria-current="page">{e(c['h1'])}</span></nav>
           <p class="eyebrow">{e(d['region'][0 if lang == 'es' else 1])} · {e(d['dept'])}, El Salvador</p>
@@ -728,10 +746,11 @@ def destination_page(lang, d):
         else:
             out.append("".join(f"          <p>{e(p)}</p>\n" for p in paras))
         out.append("        </section>\n")
-    out.append(f'        <section>\n          <h2>{t["photos"]}</h2>\n          <div class="photos">\n')
-    for img in d["images"]:
-        out.append(f'            <figure><img src="{rel(path, "images/" + img[0])}" width="{img[1]}" height="{img[2]}" alt="{e(alt(img))}" loading="lazy" /><figcaption>{e(alt(img))}</figcaption></figure>\n')
-    out.append("          </div>\n        </section>\n")
+    if d["images"]:
+        out.append(f'        <section>\n          <h2>{t["photos"]}</h2>\n          <div class="photos">\n')
+        for img in d["images"]:
+            out.append(f'            <figure><img src="{rel(path, "images/" + img[0])}" width="{img[1]}" height="{img[2]}" alt="{e(alt(img))}" loading="lazy" /><figcaption>{e(alt(img))}</figcaption></figure>\n')
+        out.append("          </div>\n        </section>\n")
     out.append(f'        <section class="faq">\n          <h2>{t["faq"]}</h2>\n')
     for q, a in c["faq"]:
         out.append(f"          <details><summary>{e(q)}</summary><p>{e(a)}</p></details>\n")
@@ -739,6 +758,83 @@ def destination_page(lang, d):
     out.append(cta(lang, path, d))
     out.append(f'      <section class="wrap related" aria-labelledby="related-title">\n        <h2 id="related-title">{t["related"]}</h2>\n        <div class="cards">\n')
     for k in d["related"]:
+        out.append(card(lang, path, BY_KEY[k]))
+    out.append("        </div>\n      </section>\n")
+    out.append(footer(lang, path))
+    return path, "".join(out)
+
+
+def landing_path(lang, l):
+    return l["path_" + lang]
+
+
+def landing_page(lang, l):
+    t = T[lang]
+    c = l[lang]
+    path = landing_path(lang, l)
+    alt_path = landing_path(t["other"], l)
+    up = rel(path, "")
+    plain_h1 = c["h1"].replace("<em>", "").replace("</em>", "")
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": plain_h1,
+                "description": c["desc"],
+                "url": url(path),
+                "provider": {"@id": BASE + "#calixtours"},
+                "areaServed": {"@type": "Country", "name": "El Salvador"},
+            },
+            breadcrumb_ld(lang, [(t["crumb_home"], t["home"] if lang == "en" else ""), (plain_h1, path)]),
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in c["faq"]
+                ],
+            },
+        ],
+    }
+    out = [head(lang, path, c["title"], c["desc"], DEFAULT_IMAGE, alt_path, jsonld), header(lang, path, alt_path)]
+    out.append(f"""      <section class="page-hero plain">
+        <div class="wrap page-hero-content">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="{up}{t['home']}">{t['crumb_home']}</a> / <span aria-current="page">{e(plain_h1)}</span></nav>
+          <p class="eyebrow">{e(c['eyebrow'])}</p>
+          <h1>{c['h1']}</h1>
+          <p class="lead">{e(c['lead'])}</p>
+        </div>
+      </section>
+      <article class="wrap guide">
+""")
+    for title, paras in c["sections"]:
+        out.append(f"        <section>\n          <h2>{e(title)}</h2>\n")
+        if len(paras) > 2:
+            out.append("          <ul>\n" + "".join(f"            <li>{e(x)}</li>\n" for x in paras) + "          </ul>\n")
+        else:
+            out.append("".join(f"          <p>{e(x)}</p>\n" for x in paras))
+        out.append("        </section>\n")
+    out.append(f'        <section class="faq">\n          <h2>{t["faq"]}</h2>\n')
+    for q, a in c["faq"]:
+        out.append(f"          <details><summary>{e(q)}</summary><p>{e(a)}</p></details>\n")
+    out.append("        </section>\n")
+    if c["legal"]:
+        out.append(f'        <p class="legal-note">{e(c["legal"])}</p>\n')
+    out.append("      </article>\n")
+    import urllib.parse
+    wa = f"https://wa.me/{WA}?text=" + urllib.parse.quote(c["wa_text"])
+    plan = f'{up}{t["home"]}?{t["param"]}={l["key"]}#planifica'
+    out.append(f"""      <section class="cta wrap" aria-labelledby="cta-title">
+        <h2 id="cta-title">{e(c['cta_title'])}</h2>
+        <p>{t['cta_text']}</p>
+        <div class="actions">
+          <a class="button gold" href="{e(wa)}" target="_blank" rel="noopener noreferrer">{t['cta_wa']}</a>
+          <a class="button outline" href="{plan}">{t['cta_plan']}</a>
+        </div>
+      </section>
+""")
+    out.append(f'      <section class="wrap related" aria-labelledby="related-title">\n        <h2 id="related-title">{t["related_dest"]}</h2>\n        <div class="cards">\n')
+    for k in l["links"]:
         out.append(card(lang, path, BY_KEY[k]))
     out.append("        </div>\n      </section>\n")
     out.append(footer(lang, path))
@@ -785,6 +881,11 @@ def hub_page(lang):
         links = " + ".join(f'<a href="{rel(path, page_path(lang, BY_KEY[k]))}">{e(BY_KEY[k][lang]["h1"])}</a>' for k in keys)
         out.append(f"          <li><strong>{e(name)}.</strong> {e(text)} <span>{links}</span></li>\n")
     out.append(f'        </ul>\n        <p class="note">{t["disclaimer"]}</p>\n      </section>\n')
+    out.append(f'      <section class="wrap region">\n        <h2>{t["services_title"]}</h2>\n        <ul class="route-list">\n')
+    for l in LANDINGS:
+        c = l[lang]
+        out.append(f'          <li><a href="{rel(path, landing_path(lang, l))}">{e(c["h1"].replace("<em>", "").replace("</em>", ""))}</a><span>{e(c["desc"])}</span></li>\n')
+    out.append("        </ul>\n      </section>\n")
     out.append(f"""      <section class="cta wrap">
         <h2>{'¿Listo para tu viaje?' if lang == 'es' else 'Ready for your trip?'}</h2>
         <p>{t['cta_text']}</p>
@@ -822,8 +923,14 @@ def main():
             p, body = destination_page(lang, d)
             written.append(p)
             (ROOT / p).write_text(body, encoding="utf-8")
+        for l in LANDINGS:
+            p, body = landing_page(lang, l)
+            written.append(p)
+            (ROOT / p).parent.mkdir(parents=True, exist_ok=True)
+            (ROOT / p).write_text(body, encoding="utf-8")
     pages = [("", "en.html", None), (page_path("es"), page_path("en"), None)]
     pages += [(page_path("es", d), page_path("en", d), None) for d in DESTINATIONS]
+    pages += [(landing_path("es", l), landing_path("en", l), None) for l in LANDINGS]
     (ROOT / "sitemap.xml").write_text(sitemap(pages), encoding="utf-8")
     written.append("sitemap.xml")
 

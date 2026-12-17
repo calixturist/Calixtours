@@ -92,3 +92,10 @@ footer {background: var(--mist); margin-top: 64px; padding-block: 44px 24px; fon
   .page-hero-content {padding-block: 48px 40px}
 }
 @media (prefers-reduced-motion: reduce) {* {transition: none !important}}
+
+/* Páginas sin fotografía propia y páginas de servicio */
+.page-hero.plain {min-height: 0; background: radial-gradient(circle at 85% 20%, #1d6b63 0, transparent 55%), linear-gradient(135deg, #102f2e, #143f49)}
+.page-hero.plain:after {display: none}
+.page-hero.plain .page-hero-content {padding-block: 72px 64px}
+.card-ph {display: flex; align-items: end; aspect-ratio: 4/3; padding: 20px; font: italic 400 2.2rem/1 var(--display); color: #ffffffcc; background: radial-gradient(circle at 80% 15%, #e8ab3955 0, transparent 45%), linear-gradient(135deg, #143f49, #11645e)}
+.legal-note {font-size: .85rem; color: var(--muted); border-left: 3px solid #e8ab39; padding: 4px 0 4px 14px; margin-top: 8px}

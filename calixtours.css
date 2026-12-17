@@ -776,4 +776,7 @@ textarea {font-size: 1rem}
 @media (prefers-reduced-motion: reduce) {
   html {scroll-behavior: auto}
   *, *:before, *:after {transition: none !important; animation: none !important}
-}
+}.news-strip {background: var(--ink); color: white; font-size: .92rem; padding-block: 14px}
+.news-strip strong {display: inline-block; background: var(--sky); color: var(--ink); border-radius: 100px; padding: 2px 10px; margin-right: 8px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase}
+.news-strip a {color: var(--sky); font-weight: 650; white-space: nowrap}
+.news-strip a:hover {text-decoration: underline; text-underline-offset: 4px}
