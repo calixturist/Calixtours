@@ -339,7 +339,7 @@ html:not(.js) :is(.filters, .add-destination, #show-all, .album-picker, .carouse
 .planning {
   padding-block: clamp(48px,5vw,84px);
   background: linear-gradient(90deg, #042224ed, #06232880 55%, #07201fc2),
-    url("images/tunco-1.jpg") center 52% / cover var(--ink);
+    url("images/tunco-1.webp") center 52% / cover var(--ink);
   color: white;
 }
 .planner-grid {display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px,6vw,90px); align-items: center}

@@ -462,6 +462,19 @@ from extra_content import NEW_DESTINATIONS, LANDINGS  # noqa: E402
 DESTINATIONS += NEW_DESTINATIONS
 BY_KEY = {d["key"]: d for d in DESTINATIONS}
 DEFAULT_IMAGE = "coatepeque-1.jpg"
+ANALYTICS_HOST = "https://calixtours-contador.khakiitem128.chatgpt.site"
+
+
+def webp(name):
+    """Versión WebP de una foto (las JPG quedan para og:image)."""
+    return name.rsplit(".", 1)[0] + ".webp"
+
+
+def csp(script_hashes=()):
+    hashes = "".join(f" 'sha256-{h}'" for h in script_hashes)
+    return ("default-src 'self'; script-src 'self'" + hashes + "; style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data:; font-src 'self'; connect-src 'self' " + ANALYTICS_HOST + "; "
+            "object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
 
 T = {
     "es": {
@@ -590,7 +603,8 @@ def head(lang, path, title, desc, image, alt_path, jsonld):
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="{up}icon.svg" />
     <link rel="preload" href="{up}fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="{up}guia.css?v=1" />
+    <meta http-equiv="Content-Security-Policy" content="{csp()}" />
+    <link rel="stylesheet" href="{up}guia.css?v=2" />
     <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
   </head>
 """
@@ -726,7 +740,7 @@ def destination_page(lang, d):
     if not d["images"]:
         del jsonld["@graph"][0]["image"]
     out = [head(lang, path, c["title"], c["desc"], hero[0] if hero else DEFAULT_IMAGE, alt_path, jsonld), header(lang, path, alt_path)]
-    hero_img = (f'<img src="{rel(path, "images/" + hero[0])}" width="{hero[1]}" height="{hero[2]}" alt="{e(alt(hero))}" fetchpriority="high" />'
+    hero_img = (f'<img src="{rel(path, "images/" + webp(hero[0]))}" width="{hero[1]}" height="{hero[2]}" alt="{e(alt(hero))}" fetchpriority="high" />'
                 if hero else "")
     out.append(f"""      <section class="page-hero{'' if hero else ' plain'}">
         {hero_img}
@@ -749,7 +763,9 @@ def destination_page(lang, d):
     if d["images"]:
         out.append(f'        <section>\n          <h2>{t["photos"]}</h2>\n          <div class="photos">\n')
         for img in d["images"]:
-            out.append(f'            <figure><img src="{rel(path, "images/" + img[0])}" width="{img[1]}" height="{img[2]}" alt="{e(alt(img))}" loading="lazy" /><figcaption>{e(alt(img))}</figcaption></figure>\n')
+            full = rel(path, "images/" + webp(img[0]))
+            thumb = rel(path, "images/thumbs/" + webp(img[0]))
+            out.append(f'            <figure><a href="{full}"><img src="{thumb}" width="{img[1]}" height="{img[2]}" alt="{e(alt(img))}" loading="lazy" decoding="async" /></a><figcaption>{e(alt(img))}</figcaption></figure>\n')
         out.append("          </div>\n        </section>\n")
     out.append(f'        <section class="faq">\n          <h2>{t["faq"]}</h2>\n')
     for q, a in c["faq"]:
@@ -861,7 +877,7 @@ def hub_page(lang):
     }
     out = [head(lang, path, t["hub_title"], t["hub_desc"], "coatepeque-2.jpg", alt_path, jsonld), header(lang, path, alt_path)]
     out.append(f"""      <section class="page-hero">
-        <img src="{rel(path, 'images/coatepeque-2.jpg')}" width="1280" height="960" alt="{'La caldera del lago de Coatepeque desde las alturas' if lang == 'es' else 'The Coatepeque caldera from above'}" fetchpriority="high" />
+        <img src="{rel(path, 'images/coatepeque-2.webp')}" width="1280" height="960" alt="{'La caldera del lago de Coatepeque desde las alturas' if lang == 'es' else 'The Coatepeque caldera from above'}" fetchpriority="high" />
         <div class="wrap page-hero-content">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="{rel(path, t['home'])}">{t['crumb_home']}</a> / <span aria-current="page">{t['crumb_hub']}</span></nav>
           <p class="eyebrow">{'Guía de viaje' if lang == 'es' else 'Travel guide'}</p>
@@ -912,7 +928,26 @@ def sitemap(pages):
             + "\n".join(rows) + "\n</urlset>\n")
 
 
+def update_home_csp():
+    """Añade o actualiza la CSP de index.html y en.html con el hash de su script en línea."""
+    import base64
+    import hashlib
+    import re
+    for name in ("index.html", "en.html"):
+        f = ROOT / name
+        s = f.read_text(encoding="utf-8")
+        hashes = [base64.b64encode(hashlib.sha256(m.encode("utf-8")).digest()).decode()
+                  for m in re.findall(r"<script>(.*?)</script>", s, flags=re.S)]
+        tag = f'<meta http-equiv="Content-Security-Policy" content="{csp(hashes)}" />'
+        if 'http-equiv="Content-Security-Policy"' in s:
+            s = re.sub(r'<meta http-equiv="Content-Security-Policy" content="[^"]*" />', tag, s)
+        else:
+            s = s.replace('<meta name="viewport"', tag + '\n    <meta name="viewport"', 1)
+        f.write_text(s, encoding="utf-8")
+
+
 def main():
+    update_home_csp()
     written = []
     for lang in ("es", "en"):
         p, body = hub_page(lang)
