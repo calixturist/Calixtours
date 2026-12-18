@@ -726,7 +726,7 @@ def destination_page(lang, d):
                 "name": c["h1"],
                 "description": c["desc"],
                 "url": url(path),
-                "image": [url("images/" + i[0]) for i in d["images"]] or None,
+                "image": [url("images/" + webp(i[0])) for i in d["images"]] or None,
                 "address": {"@type": "PostalAddress", "addressRegion": d["dept"], "addressCountry": "SV"},
             },
             breadcrumb_ld(lang, [(t["crumb_home"], t["home"] if lang == "en" else ""), (t["crumb_hub"], hub), (c["h1"], path)]),
