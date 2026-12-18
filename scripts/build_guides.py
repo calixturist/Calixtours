@@ -13,6 +13,7 @@ LASTMOD = "2026-12-15"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WA = "19722777553"
 EMAIL = "calixtours0@gmail.com"
+GOOGLE_PROFILE = "https://share.google/CCoEgpGP8pJ16wPQy"
 
 # Cada destino: slug ES, slug EN, imágenes [(archivo, ancho, alto, alt_es, alt_en)].
 DESTINATIONS = [
@@ -648,6 +649,7 @@ def footer(lang, path):
         <div class="footer-contact">
           <a href="https://wa.me/{WA}" target="_blank" rel="noopener noreferrer">WhatsApp +1 972-277-7553</a>
           <a href="mailto:{EMAIL}">{EMAIL}</a>
+          <a href="{GOOGLE_PROFILE}" target="_blank" rel="noopener noreferrer">{'Google Maps · Déjanos una reseña' if lang == 'es' else 'Google Maps · Leave us a review'}</a>
         </div>
       </div>
       <div class="wrap footer-bottom"><span>© 2026 Calixtours</span><span>{t['credits']}</span></div>
